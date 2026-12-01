@@ -1,0 +1,127 @@
+using UnityEngine;
+using System.Collections.Generic;
+public class FactoryGridManager : MonoBehaviour
+{
+    public static FactoryGridManager Instance { get; private set; }
+
+    [Header("Unity Grid Reference")]
+    public Grid unityGrid;
+
+    [Header("Playable Grid Bounds (Inclusive)")]
+    public Vector2Int minCell = new Vector2Int(0, 0);
+    public Vector2Int maxCell = new Vector2Int(15, 9);
+
+    private readonly Dictionary<Vector2Int, PlaceableItem> _placedItems = new Dictionary<Vector2Int, PlaceableItem>();
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
+        if (unityGrid == null)
+            unityGrid = GetComponent<Grid>();
+    }
+
+    public Vector2Int WorldToCell(Vector3 worldPos)
+    {
+        Vector3Int cell3D = unityGrid.WorldToCell(worldPos);
+        return new Vector2Int(cell3D.x, cell3D.y);
+    }
+
+    public Vector3 CellToWorldCenter(Vector2Int cell)
+    {
+        return unityGrid.GetCellCenterWorld(new Vector3Int(cell.x, cell.y, 0));
+    }
+
+    public bool IsInsideGrid(Vector2Int cell)
+    {
+        return cell.x >= minCell.x && cell.x <= maxCell.x &&
+               cell.y >= minCell.y && cell.y <= maxCell.y;
+    }
+
+    public bool IsCellOccupied(Vector2Int cell) => _placedItems.ContainsKey(cell);
+
+    public bool CanPlaceAt(Vector2Int cell) => IsInsideGrid(cell) && !IsCellOccupied(cell);
+
+    public bool TryGetItemAt(Vector2Int cell, out PlaceableItem item) => _placedItems.TryGetValue(cell, out item);
+
+    /// <summary>
+    /// Instantiates a PlaceableItem prefab and registers it on the grid.
+    /// </summary>
+    public bool TrySpawnAndPlace(PlaceableItem prefab, Vector2Int cell, Vector2Int direction, out PlaceableItem placedItem)
+    {
+        placedItem = null;
+        if (prefab == null || !CanPlaceAt(cell)) return false;
+
+        placedItem = Instantiate(prefab, CellToWorldCenter(cell), Quaternion.identity, unityGrid.transform);
+        _placedItems[cell] = placedItem;
+        placedItem.OnPlaced(this, cell, direction);
+        SyncPowerLoad();
+        return true;
+    }
+
+    /// <summary>
+    /// Registers an already-existing PlaceableItem (useful when dropping a dragged item).
+    /// </summary>
+    public bool TryPlaceExisting(PlaceableItem item, Vector2Int cell, Vector2Int direction)
+    {
+        if (item == null || !CanPlaceAt(cell)) return false;
+
+        _placedItems[cell] = item;
+        item.transform.position = CellToWorldCenter(cell);
+        item.OnPlaced(this, cell, direction);
+        SyncPowerLoad();
+        return true;
+    }
+
+    /// <summary>
+    /// Unregisters an item without destroying it (handy when starting a drag).
+    /// </summary>
+    public bool TryLiftFromCell(Vector2Int cell, out PlaceableItem item)
+    {
+        if (_placedItems.TryGetValue(cell, out item))
+        {
+            _placedItems.Remove(cell);
+            item.OnRemoved();
+            SyncPowerLoad();
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Unregisters and destroys the item at the given cell.
+    /// </summary>
+    public bool RemoveAndDestroyAt(Vector2Int cell)
+    {
+        if (TryLiftFromCell(cell, out var item))
+        {
+            ResourceManager.Instance?.RefundPlaceable(item.moneyCost, item.powerCost);
+            _placedItems.Remove(cell);
+            Destroy(item.gameObject);
+            SyncPowerLoad();
+            return true;
+        }
+        return false;
+    }
+
+    public float GetTotalPowerLoad()
+{
+    float total = 0;
+    foreach (var item in _placedItems.Values)
+    {
+        if (item != null)
+            total += item.powerCost;
+    }
+    return total;
+}
+
+private void SyncPowerLoad()
+{
+    ResourceManager.Instance?.SetUsedCapacity(GetTotalPowerLoad());
+}
+}
