@@ -634,7 +634,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""id"": ""a11462a4-bd6c-4dfb-b37a-d65aeeb80a77"",
                     ""expectedControlType"": """",
                     ""processors"": """",
-                    ""interactions"": ""Press(behavior=2)"",
+                    ""interactions"": ""Press"",
                     ""initialStateCheck"": false,
                     ""priority"": 0
                 },
@@ -659,9 +659,19 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""Cancel"",
+                    ""name"": ""CancelPlacement"",
                     ""type"": ""Button"",
                     ""id"": ""7d50cdb5-5553-4145-ab17-9565844aa334"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Drag"",
+                    ""type"": ""Button"",
+                    ""id"": ""490dc22a-c6b7-42cd-8278-46b7bd679b62"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -716,12 +726,23 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""c5c6c86e-d129-4e02-a4d4-b781af9e5f73"",
-                    ""path"": ""<Mouse>/middleButton"",
+                    ""id"": ""98b4fe07-319c-4bcb-96ba-86ad788c36d1"",
+                    ""path"": ""<Keyboard>/escape"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
-                    ""action"": ""Cancel"",
+                    ""action"": ""CancelPlacement"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""60196fb6-419d-436b-87e4-0a858780bd73"",
+                    ""path"": ""<Mouse>/middleButton"",
+                    ""interactions"": ""Press(behavior=2)"",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Drag"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -809,7 +830,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Factory_Place = m_Factory.FindAction("Place", throwIfNotFound: true);
         m_Factory_Remove = m_Factory.FindAction("Remove", throwIfNotFound: true);
         m_Factory_Rotate = m_Factory.FindAction("Rotate", throwIfNotFound: true);
-        m_Factory_Cancel = m_Factory.FindAction("Cancel", throwIfNotFound: true);
+        m_Factory_CancelPlacement = m_Factory.FindAction("CancelPlacement", throwIfNotFound: true);
+        m_Factory_Drag = m_Factory.FindAction("Drag", throwIfNotFound: true);
     }
 
     ~@InputSystem_Actions()
@@ -1090,7 +1112,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Factory_Place;
     private readonly InputAction m_Factory_Remove;
     private readonly InputAction m_Factory_Rotate;
-    private readonly InputAction m_Factory_Cancel;
+    private readonly InputAction m_Factory_CancelPlacement;
+    private readonly InputAction m_Factory_Drag;
     /// <summary>
     /// Provides access to input actions defined in input action map "Factory".
     /// </summary>
@@ -1119,9 +1142,13 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Rotate => m_Wrapper.m_Factory_Rotate;
         /// <summary>
-        /// Provides access to the underlying input action "Factory/Cancel".
+        /// Provides access to the underlying input action "Factory/CancelPlacement".
         /// </summary>
-        public InputAction @Cancel => m_Wrapper.m_Factory_Cancel;
+        public InputAction @CancelPlacement => m_Wrapper.m_Factory_CancelPlacement;
+        /// <summary>
+        /// Provides access to the underlying input action "Factory/Drag".
+        /// </summary>
+        public InputAction @Drag => m_Wrapper.m_Factory_Drag;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1160,9 +1187,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Rotate.started += instance.OnRotate;
             @Rotate.performed += instance.OnRotate;
             @Rotate.canceled += instance.OnRotate;
-            @Cancel.started += instance.OnCancel;
-            @Cancel.performed += instance.OnCancel;
-            @Cancel.canceled += instance.OnCancel;
+            @CancelPlacement.started += instance.OnCancelPlacement;
+            @CancelPlacement.performed += instance.OnCancelPlacement;
+            @CancelPlacement.canceled += instance.OnCancelPlacement;
+            @Drag.started += instance.OnDrag;
+            @Drag.performed += instance.OnDrag;
+            @Drag.canceled += instance.OnDrag;
         }
 
         /// <summary>
@@ -1186,9 +1216,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Rotate.started -= instance.OnRotate;
             @Rotate.performed -= instance.OnRotate;
             @Rotate.canceled -= instance.OnRotate;
-            @Cancel.started -= instance.OnCancel;
-            @Cancel.performed -= instance.OnCancel;
-            @Cancel.canceled -= instance.OnCancel;
+            @CancelPlacement.started -= instance.OnCancelPlacement;
+            @CancelPlacement.performed -= instance.OnCancelPlacement;
+            @CancelPlacement.canceled -= instance.OnCancelPlacement;
+            @Drag.started -= instance.OnDrag;
+            @Drag.performed -= instance.OnDrag;
+            @Drag.canceled -= instance.OnDrag;
         }
 
         /// <summary>
@@ -1401,11 +1434,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRotate(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Cancel" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "CancelPlacement" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnCancel(InputAction.CallbackContext context);
+        void OnCancelPlacement(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Drag" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDrag(InputAction.CallbackContext context);
     }
 }

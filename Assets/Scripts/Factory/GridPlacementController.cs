@@ -73,18 +73,41 @@ private Vector3 _pointerWorldPos;
 
    public void OnPlace(InputValue value)
     {
-        if (value.isPressed)
-            HandlePointerDown();
-        else
-            HandlePointerUp();
+        if (_isPointerOverUI || _draggedItem != null) return;
+
+        // 1. Build Mode: place selected prefab
+        if (selectedPrefab != null)
+        {
+            bool overSellArea = sellArea != null && sellArea.ContainsWorldPoint(_pointerWorldPos);
+
+            if (!overSellArea && gridManager.CanPlaceAt(_hoveredCell) &&
+                (ResourceManager.Instance == null ||
+                ResourceManager.Instance.TryPurchasePlaceable(selectedPrefab.moneyCost, selectedPrefab.powerCost)))
+            {
+                gridManager.TrySpawnAndPlace(selectedPrefab, _hoveredCell, _currentDirection, out _);
+            }
+            return;
+        }
+
+        // 2. Interact Mode: left-click an existing machine (e.g., PaletteGenerator)
+        if (gridManager.TryGetItemAt(_hoveredCell, out var item) &&
+            item.TryGetComponent(out PaletteGenerator generator))
+        {
+            generator.GeneratePalette();
+        }
     }
 
     public void OnRemove()
     {
         if (_isPointerOverUI) return;
 
-        if (_draggedItem != null)
+         if (selectedPrefab != null)
         {
+           ClearSelection(); 
+        } 
+
+        if (_draggedItem != null)
+        {            
             CancelDrag();
             return;
         }
@@ -104,12 +127,58 @@ private Vector3 _pointerWorldPos;
         _currentDirection = new Vector2Int(_currentDirection.y, -_currentDirection.x);
     }
 
-    public void OnCancel()
+    public void OnCancelPlacement()
     {
         if (_draggedItem != null)
             CancelDrag();
         else
             ClearSelection();
+    }
+
+    public void OnDrag(InputValue value)
+    {
+        if (value.isPressed)
+            StartDrag();
+        else
+            EndDrag();
+    }
+
+    private void StartDrag()
+    {
+        if (_isPointerOverUI || _draggedItem != null) return;
+
+        // Optional: clear build selection if you middle-click a machine while in Build Mode
+        if (selectedPrefab != null) ClearSelection();
+
+        if (gridManager.TryLiftFromCell(_hoveredCell, out var item))
+        {
+            _draggedItem = item;
+            _dragOriginCell = _hoveredCell;
+            _dragOriginDirection = item.FacingDirection;
+
+            _draggedRenderer = item.GetComponentInChildren<SpriteRenderer>();
+            if (_draggedRenderer != null)
+                _draggedOriginalColor = _draggedRenderer.color;
+        }
+    }
+
+    private void EndDrag()
+    {
+        if (_draggedItem == null) return;
+
+        bool overSellArea = !_isPointerOverUI && sellArea != null && sellArea.ContainsWorldPoint(_pointerWorldPos);
+        sellArea?.SetHighlighted(false);
+        RestoreDraggedVisual();
+
+        if (overSellArea)
+            sellArea.SellPlaceable(_draggedItem);
+        else if (!_isPointerOverUI && gridManager.CanPlaceAt(_hoveredCell))
+            gridManager.TryPlaceExisting(_draggedItem, _hoveredCell, _draggedItem.FacingDirection);
+        else
+            gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection);
+
+        _draggedItem = null;
+        _draggedRenderer = null;
     }
 
     // --- Click & Drag Logic ---

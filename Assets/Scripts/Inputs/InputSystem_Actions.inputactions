@@ -548,7 +548,7 @@
                     "id": "a11462a4-bd6c-4dfb-b37a-d65aeeb80a77",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "Press(behavior=2)",
+                    "interactions": "Press",
                     "initialStateCheck": false,
                     "priority": 0
                 },
@@ -573,9 +573,19 @@
                     "priority": 0
                 },
                 {
-                    "name": "Cancel",
+                    "name": "CancelPlacement",
                     "type": "Button",
                     "id": "7d50cdb5-5553-4145-ab17-9565844aa334",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Drag",
+                    "type": "Button",
+                    "id": "490dc22a-c6b7-42cd-8278-46b7bd679b62",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -630,12 +640,23 @@
                 },
                 {
                     "name": "",
-                    "id": "c5c6c86e-d129-4e02-a4d4-b781af9e5f73",
-                    "path": "<Mouse>/middleButton",
+                    "id": "98b4fe07-319c-4bcb-96ba-86ad788c36d1",
+                    "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Cancel",
+                    "action": "CancelPlacement",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "60196fb6-419d-436b-87e4-0a858780bd73",
+                    "path": "<Mouse>/middleButton",
+                    "interactions": "Press(behavior=2)",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Drag",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
