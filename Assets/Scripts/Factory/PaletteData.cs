@@ -1,7 +1,6 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
-using UnityEditor.Rendering;
 
 
 public enum ColorType

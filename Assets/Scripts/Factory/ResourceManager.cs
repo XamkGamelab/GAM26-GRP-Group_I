@@ -14,15 +14,20 @@ public class ResourceManager : MonoBehaviour
     [Header("Starting Money")]
     [SerializeField] private float startingMoney = 100;
 
-    [SerializeField] private float refundRate = 0.1f;
+    
 
     [Header("Default Power Settings (Overridden by ABTestManager)")]
     [SerializeField] private PowerMode defaultPowerMode = PowerMode.CapacityCeiling;
     [SerializeField] private float startingMaxPower = 100;
     [SerializeField] private float startingRegenPerSecond = 10;
 
+    [SerializeField] private float refundRate = 0.1f;
+    public float RefundRate => refundRate;
+
     // --- State ---
     public float Money { get; private set; }
+
+    
 
     public PowerMode Mode { get; private set; }
     public float MaxPower { get; private set; }
@@ -142,19 +147,6 @@ public void RemovePowerRegen(float amount)
         return UsedPower + powerCost <= MaxPower;
     }
 
-    public void ReservePower(float powerCost)
-    {
-        if (Mode != PowerMode.CapacityCeiling || powerCost <= 0) return;
-        UsedPower += powerCost;
-        NotifyPowerChanged();
-    }
-
-    public void ReleasePower(float powerCost)
-    {
-        if (Mode != PowerMode.CapacityCeiling || powerCost <= 0) return;
-        UsedPower = Mathf.Max(0f, UsedPower - powerCost);
-        NotifyPowerChanged();
-    }
 
     public void SetUsedCapacity(float used)
 {
@@ -198,22 +190,16 @@ public void RemovePowerRegen(float amount)
             OnMoneyChanged?.Invoke(Money);
         }
 
-        if (Mode == PowerMode.CapacityCeiling && powerCost > 0)
-        {
-            UsedPower += powerCost;
-            NotifyPowerChanged();
-        }
-
         return true;
     }
 
-    public void RefundPlaceable(float moneyRefund, float powerCost)
+   public float RefundPlaceable(float originalMoneyCost)
     {
-        if (moneyRefund > 0)
-            AddMoney(moneyRefund * refundRate);
+        if (originalMoneyCost <= 0) return 0f;
 
-        if (powerCost > 0)
-            ReleasePower(powerCost);
+        float refund = originalMoneyCost * refundRate;
+        AddMoney(refund);
+        return refund;
     }
 
     // --- UI Helpers ---

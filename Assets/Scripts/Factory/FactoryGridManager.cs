@@ -100,10 +100,10 @@ public class FactoryGridManager : MonoBehaviour
     {
         if (TryLiftFromCell(cell, out var item))
         {
-            ResourceManager.Instance?.RefundPlaceable(item.moneyCost, item.powerCost);
-            _placedItems.Remove(cell);
+            ResourceManager.Instance?.RefundPlaceable(item.moneyCost);
+            
             Destroy(item.gameObject);
-            SyncPowerLoad();
+            
             return true;
         }
         return false;
@@ -120,7 +120,7 @@ public class FactoryGridManager : MonoBehaviour
     return total;
 }
 
-private void SyncPowerLoad()
+public void SyncPowerLoad()
 {
     ResourceManager.Instance?.SetUsedCapacity(GetTotalPowerLoad());
 }

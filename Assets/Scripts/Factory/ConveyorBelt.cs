@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ConveyorBelt : MonoBehaviour
+public class ConveyorBelt : MonoBehaviour, IPaletteReceiver
 {
   [Header("Belt Movement")]
     public float beltSpeed = 2.5f;
@@ -41,29 +41,22 @@ public class ConveyorBelt : MonoBehaviour
 
         FactoryGridManager grid = _placeable.Grid;
         Vector2Int nextCell = _placeable.GridPosition + _placeable.FacingDirection;
-
-        ConveyorBelt nextBelt = null;
-        SellArea gridSellArea = null;
-        ColorStamper nextStamper = null;
-
-        if (grid.TryGetItemAt(nextCell, out PlaceableItem neighbor))
-        {
-            neighbor.TryGetComponent(out nextBelt);
-            neighbor.TryGetComponent(out gridSellArea);
-            neighbor.TryGetComponent(out nextStamper);
-        }
-
         Vector3 currentCenter = grid.CellToWorldCenter(_placeable.GridPosition);
         Vector3 nextCenter = grid.CellToWorldCenter(nextCell);
-        bool nextCellIsSellZone = gridSellArea != null || (sellArea != null && sellArea.ContainsWorldPoint(nextCenter));
 
-        bool canAdvanceToNext = nextCellIsSellZone
-        || (nextBelt != null && nextBelt.CanAcceptPalette)
-        || (nextStamper != null && nextStamper.CanAcceptPalette);
+        IPaletteReceiver nextReceiver = null;
+        if (grid.TryGetItemAt(nextCell, out PlaceableItem neighbor))
+            neighbor.TryGetComponent(out nextReceiver);
 
-        Vector3 targetPos = (nextBelt != null || nextCellIsSellZone)
+        if (nextReceiver == null && sellArea != null && sellArea.ContainsWorldPoint(nextCenter))
+            nextReceiver = sellArea;
+
+        bool canAdvanceToNext = nextReceiver != null && nextReceiver.CanAcceptPalette;
+
+        // Use 0.25f if your palettes are 0.5x0.5 so they stop flush inside the tile
+        Vector3 targetPos = canAdvanceToNext
             ? nextCenter
-            : Vector3.Lerp(currentCenter, nextCenter, 0.45f);
+            : Vector3.Lerp(currentCenter, nextCenter, 0.25f);
 
         for (int i = _itemsOnBelt.Count - 1; i >= 0; i--)
         {
@@ -87,23 +80,14 @@ public class ConveyorBelt : MonoBehaviour
                 continue;
             }
 
-            if (canAdvanceToNext && Vector3.Distance(item.transform.position, targetPos) <= 0.02f)
+            if (canAdvanceToNext &&
+                Vector3.Distance(item.transform.position, nextCenter) <= 0.02f &&
+                nextReceiver.AcceptPalette(item))
             {
-                if (gridSellArea != null)
-                {
-                    _itemsOnBelt.RemoveAt(i);
-                    gridSellArea.SellPalette(item);
-                }
-                else if (nextBelt != null && nextBelt.AcceptPalette(item))
-                {
-                    _itemsOnBelt.RemoveAt(i);
-                }
-                else if (nextStamper != null && nextStamper.AcceptPalette(item))
-                {
-                    _itemsOnBelt.RemoveAt(i);
-                }
+                _itemsOnBelt.RemoveAt(i);
             }
         }
     }
+    
     
 }

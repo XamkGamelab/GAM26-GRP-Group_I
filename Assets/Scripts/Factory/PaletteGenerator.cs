@@ -22,20 +22,9 @@ public class PaletteGenerator : MonoBehaviour
         _placeable = GetComponent<PlaceableItem>();
     }
 
-    private void OnEnable()
-    {
-        _placeable.OnPlacedEvent += HandlePlaced;
-        _placeable.OnRemovedEvent += HandleRemoved;
-    }
-    private void OnDisable()
-    {
-        _placeable.OnPlacedEvent -= HandlePlaced;
-        _placeable.OnRemovedEvent -= HandleRemoved;
-    }
-
     private void Update()
     {
-        if (!autoGenerate) return;
+        if (!autoGenerate || !_placeable.IsPlaced) return;
 
         _timer += Time.deltaTime;
         if (_timer >= generateInterval)
@@ -50,51 +39,42 @@ public class PaletteGenerator : MonoBehaviour
     {
         if (palettePrefab == null)
         {
-            Debug.Log("[PaletteGenerator] Assign palettePrefab and targetBelt (with a startPoint)", this);
+            Debug.Log("[PaletteGenerator] Assign palettePrefab", this);
             return;
         }
 
-       ConveyorBelt belt = ResolveTargetBelt();
-        if (belt == null)
-        {
-            Debug.LogWarning("[PaletteGenerator] No connected ConveyorBelt found in front of generator.", this);
+        if (!TryResolveOutput(out IPaletteReceiver receiver, out Vector3 spawnPos))
             return;
-        }
-        
-        
+
+      
+        if (!receiver.CanAcceptPalette) return;
         if (ResourceManager.Instance != null && !ResourceManager.Instance.TryConsumePower(actionPowerCost))
             return;
         
-        if (!belt.CanAcceptPalette) return;
-        PaletteItem item = Instantiate(palettePrefab, belt.transform.position, Quaternion.identity);
+        
+        PaletteItem item = Instantiate(palettePrefab, spawnPos, Quaternion.identity);
         item.Initialize(new PaletteData(initialColour));
-        belt.AcceptPalette(item);
+        receiver.AcceptPalette(item);
     }
-    private ConveyorBelt ResolveTargetBelt()
+   private bool TryResolveOutput(out IPaletteReceiver receiver, out Vector3 spawnPos)
     {
-        // 1. Grid lookup: check the cell this generator is facing
-        if (_placeable != null && _placeable.IsPlaced && _placeable.Grid != null)
+        receiver = null;
+        spawnPos = transform.position;
+
+        if (_placeable == null || !_placeable.IsPlaced || _placeable.Grid == null)
+            return false;
+
+        Vector2Int outputCell = _placeable.GridPosition + _placeable.FacingDirection;
+        spawnPos = _placeable.Grid.CellToWorldCenter(outputCell);
+
+        if (_placeable.Grid.TryGetItemAt(outputCell, out PlaceableItem neighbor) &&
+            neighbor.TryGetComponent(out receiver))
         {
-            Vector2Int outputCell = _placeable.GridPosition + _placeable.FacingDirection;
-            if (_placeable.Grid.TryGetItemAt(outputCell, out PlaceableItem neighbor) &&
-                neighbor.TryGetComponent(out ConveyorBelt gridBelt))
-            {
-                return gridBelt;
-            }
-           
+            return true;
         }
 
-        // 2. Fallback to manually assigned Inspector belt
-        return null;
+        return false;
     }
 
-    private void HandlePlaced(Vector2Int cell, Vector2Int direction)
-    {
-        
-    }
-
-    private void HandleRemoved()
-    {
-        
-    }
+  
 }

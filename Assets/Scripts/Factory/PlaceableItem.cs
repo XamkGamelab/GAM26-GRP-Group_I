@@ -1,6 +1,13 @@
 using System;
 using UnityEngine;
 
+public interface IPaletteReceiver
+{
+    bool CanAcceptPalette {get;}
+    bool AcceptPalette(PaletteItem item);
+
+}
+
 public class PlaceableItem : MonoBehaviour
 {
 [Header("Metadata")]

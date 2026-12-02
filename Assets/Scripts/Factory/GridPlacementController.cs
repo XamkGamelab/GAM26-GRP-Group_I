@@ -104,6 +104,7 @@ private Vector3 _pointerWorldPos;
          if (selectedPrefab != null)
         {
            ClearSelection(); 
+           return;
         } 
 
         if (_draggedItem != null)
@@ -143,6 +144,7 @@ private Vector3 _pointerWorldPos;
             EndDrag();
     }
 
+        //--Click & Drag logic __
     private void StartDrag()
     {
         if (_isPointerOverUI || _draggedItem != null) return;
@@ -181,62 +183,8 @@ private Vector3 _pointerWorldPos;
         _draggedRenderer = null;
     }
 
-    // --- Click & Drag Logic ---
+    
 
-    private void HandlePointerDown()
-    {
-        if (_isPointerOverUI) return;
-
-        
-
-        // Build Mode: place new prefab
-       if (selectedPrefab != null)
-    {
-        bool overSellArea = sellArea != null && sellArea.ContainsWorldPoint(_pointerWorldPos);
-
-        // Blocked if overSellArea is true
-        if (!overSellArea && gridManager.CanPlaceAt(_hoveredCell) &&
-            (ResourceManager.Instance == null ||
-             ResourceManager.Instance.TryPurchasePlaceable(selectedPrefab.moneyCost, selectedPrefab.powerCost)))
-        {
-            gridManager.TrySpawnAndPlace(selectedPrefab, _hoveredCell, _currentDirection, out _);
-        }
-        return;
-    }
-
-        // Move Mode: lift existing machine
-        if (gridManager.TryLiftFromCell(_hoveredCell, out var item))
-        {
-            _draggedItem = item;
-            _dragOriginCell = _hoveredCell;
-            _dragOriginDirection = item.FacingDirection;
-
-            _draggedRenderer = item.GetComponentInChildren<SpriteRenderer>();
-            if (_draggedRenderer != null)
-                _draggedOriginalColor = _draggedRenderer.color;
-        }
-    }
-
-    private void HandlePointerUp()
-    {
-        if (_draggedItem == null) return;
-
-        bool overSellArea = !_isPointerOverUI && sellArea != null && sellArea.ContainsWorldPoint(_pointerWorldPos);
-        sellArea?.SetHighlighted(false);
-        RestoreDraggedVisual();
-
-        // Drop at new cell if valid, otherwise snap back to origin
-        if (!_isPointerOverUI && gridManager.CanPlaceAt(_hoveredCell))
-            if(overSellArea)           
-                sellArea?.SellPlaceable(_draggedItem);
-            else
-                gridManager.TryPlaceExisting(_draggedItem, _hoveredCell, _draggedItem.FacingDirection);
-        else
-            gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection);
-
-        _draggedItem = null;
-        _draggedRenderer = null;
-    }
 
     private void CancelDrag()
     {
@@ -256,6 +204,7 @@ private Vector3 _pointerWorldPos;
 
         bool overSellArea = !_isPointerOverUI && sellArea != null && sellArea.ContainsWorldPoint(pointerWorldPos);
         sellArea?.SetHighlighted(overSellArea);
+        
 
         bool insideGrid = gridManager.IsInsideGrid(_hoveredCell);
         bool canDrop = !_isPointerOverUI && gridManager.CanPlaceAt(_hoveredCell);
@@ -267,6 +216,7 @@ private Vector3 _pointerWorldPos;
 
         if (_draggedRenderer != null)
             _draggedRenderer.color = canDrop ? validColor : invalidColor;
+            if(overSellArea) _draggedRenderer.color = sellColor;
     }
 
     private void RestoreDraggedVisual()

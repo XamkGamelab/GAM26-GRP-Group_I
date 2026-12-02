@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.Analytics;
+
 
 public enum StamperColor
 {
@@ -7,7 +7,7 @@ public enum StamperColor
     GREEN,
     BLUE
 }
-public class ColorStamper : MonoBehaviour
+public class ColorStamper : MonoBehaviour, IPaletteReceiver
 {
    [Header("Stamper Settings")]
     public StamperColor stampColor = StamperColor.RED;
@@ -15,17 +15,22 @@ public class ColorStamper : MonoBehaviour
     public float stampDuration = 0.25f;
     public float actionPowerCost = 20f;
 
+    public SellArea sellArea;
+
     private PlaceableItem _placeable;
     private PaletteItem _currentItem;
     private bool _hasStamped;
     private float _stampTimer;
 
-    // Belts check this before handing a palette over (1 palette at a time)
+    
     public bool CanAcceptPalette => _currentItem == null && _placeable != null && _placeable.IsPlaced;
 
     private void Awake()
     {
         _placeable = GetComponent<PlaceableItem>();
+        if (sellArea == null)
+            sellArea = FindAnyObjectByType<SellArea>();
+
     }
 
     private void OnEnable()
@@ -74,34 +79,30 @@ public class ColorStamper : MonoBehaviour
             if (_stampTimer < stampDuration)
                 return;
 
-            // If palette is already full (4 slots), skip power cost and pass it through
-            if (_currentItem.Data != null && _currentItem.Data.IsFull)
-            {
-                if(_currentItem.Data.slots.Contains(ColorType.BLANK))
-                {
-                    _currentItem.Data.slots.Remove(ColorType.BLANK);
-                    // Hold the palette here if out of power (Group B drainable mode)
-                    if (ResourceManager.Instance != null && !ResourceManager.Instance.TryConsumePower(actionPowerCost))
-                    return;
+            var data = _currentItem.Data;
+            bool canOverwriteBlank = data != null && data.IsFull && data.slots.Contains(ColorType.BLANK);
+            bool hasEmptySlot = data != null && !data.IsFull;
 
-                
-                _currentItem.TryAddColor(ToColorType(stampColor));
-                _hasStamped = true;
-                }
-                else
+           if (!hasEmptySlot && !canOverwriteBlank)
+            {
+                // Full of real colors: pass straight through without costing power
                 _hasStamped = true;
             }
             else
             {
-                // Hold the palette here if out of power (Group B drainable mode)
+                // Consume power BEFORE modifying slots so a failed check doesn't strip BLANK
                 if (ResourceManager.Instance != null && !ResourceManager.Instance.TryConsumePower(actionPowerCost))
                     return;
 
-                
+                if (canOverwriteBlank)
+                    data.slots.Remove(ColorType.BLANK);
+
                 _currentItem.TryAddColor(ToColorType(stampColor));
                 _hasStamped = true;
             }
         }
+            
+        
 
         // 3. Hand off to the conveyor belt (or another stamper) in front
         TrySendToOutput();
@@ -113,20 +114,22 @@ public class ColorStamper : MonoBehaviour
             return;
 
         Vector2Int outputCell = _placeable.GridPosition + _placeable.FacingDirection;
-        if (!_placeable.Grid.TryGetItemAt(outputCell, out PlaceableItem neighbor))
-            return;
+        IPaletteReceiver receiver = null;
 
-        if (neighbor.TryGetComponent(out ConveyorBelt nextBelt) && nextBelt.CanAcceptPalette)
+       if (_placeable.Grid.TryGetItemAt(outputCell, out PlaceableItem neighbor))
+            neighbor.TryGetComponent(out receiver);
+
+        if (receiver == null && sellArea != null &&
+            sellArea.ContainsWorldPoint(_placeable.Grid.CellToWorldCenter(outputCell)))
         {
-            PaletteItem itemToSend = _currentItem;
-            _currentItem = null;
-            nextBelt.AcceptPalette(itemToSend);
+            receiver = sellArea;
         }
-        else if (neighbor.TryGetComponent(out ColorStamper nextStamper) && nextStamper.CanAcceptPalette)
+
+        if (receiver != null && receiver.CanAcceptPalette)
         {
             PaletteItem itemToSend = _currentItem;
             _currentItem = null;
-            nextStamper.AcceptPalette(itemToSend);
+            receiver.AcceptPalette(itemToSend);
         }
     }
 
