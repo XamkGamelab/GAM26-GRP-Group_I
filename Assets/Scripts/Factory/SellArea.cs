@@ -41,10 +41,15 @@ public class SellArea : MonoBehaviour, IPaletteReceiver
     {
         if (palette == null) return;
 
-        float payout = palette.Data != null ? palette.Data.GetSellValue() : 1f;
+        float basePayout = palette.Data != null ? palette.Data.GetSellValue() : 1f;
+        float multiplier = ProgressionManager.Instance != null ? ProgressionManager.Instance.SellValueMultiplier : 1f;
+        float payout = basePayout * multiplier;
         ResourceManager.Instance?.AddMoney(payout);
+        string colorLabel = palette.Data != null ? palette.Data.GetResultLabel() : "Blank";
+        AnalyticsManager.Instance?.TrackPaletteSold(colorLabel, payout);
+        AnalyticsManager.Instance?.QueueCurrencyEarned("palette_sale", payout);
 
-        Debug.Log($"Sold {palette.Data?.GetResultLabel()} palette for +{payout}.");
+        Debug.Log($"Sold {palette.Data?.GetResultLabel()} palette for +{payout} with {palette.Data?.GetUniqueColorCount()} unique colors.");
         Destroy(palette.gameObject);
     }
 
@@ -53,10 +58,13 @@ public class SellArea : MonoBehaviour, IPaletteReceiver
         if (item == null) return;
 
         
-        ResourceManager.Instance?.RefundPlaceable(item.moneyCost);
+        ResourceManager.Instance?.RefundPlaceable(item.TotalInvestedMoney);
+        
+        float refunded = item.TotalInvestedMoney * ResourceManager.Instance.RefundRate;
+        AnalyticsManager.Instance?.QueueCurrencyEarned("machine_refund", refunded);
     
 
-        Debug.Log($"Sold {item.itemId} for +{item.moneyCost * ResourceManager.Instance.RefundRate} money and freed {item.powerCost} power.");
+        Debug.Log($"Sold {item.itemId} for +{refunded} money and freed {item.powerCost} power.");
         Destroy(item.gameObject);
     }
 }

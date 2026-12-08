@@ -11,6 +11,10 @@ public class BuildBarUI : MonoBehaviour
     [Header("Buildable Machines")]
     public List<PlaceableItem> buildablePrefabs = new List<PlaceableItem>();
 
+    [Header("Unlock Behavior")]
+    [Tooltip("If true, locked stampers are hidden until unlocked in the Skill Tree.")]
+    public bool hideLockedButtons = true;
+
     private readonly List<BuildBarButton> _spawnedButtons = new List<BuildBarButton>();
 
     private void Start()
@@ -25,12 +29,19 @@ public class BuildBarUI : MonoBehaviour
             placementController.OnSelectionChanged += RefreshHighlights;
             RefreshHighlights(placementController.selectedPrefab);
         }
+        if (ProgressionManager.Instance != null)
+            ProgressionManager.Instance.OnProgressionChanged += RefreshUnlocks;
+
+        RefreshUnlocks();
     }
 
     private void OnDestroy()
     {
         if (placementController != null)
             placementController.OnSelectionChanged -= RefreshHighlights;
+            
+            if (ProgressionManager.Instance != null)
+            ProgressionManager.Instance.OnProgressionChanged -= RefreshUnlocks;
     }
 
     private void BuildButtons()
@@ -47,9 +58,34 @@ public class BuildBarUI : MonoBehaviour
         }
     }
 
+    private void RefreshUnlocks()
+    {
+        var pm = ProgressionManager.Instance;
+
+        foreach (var btn in _spawnedButtons)
+        {
+            if (btn == null || btn.Prefab == null) continue;
+
+            bool unlocked = pm == null || pm.IsUpgradePurchased(btn.Prefab.requiredUnlockId);
+
+            if (hideLockedButtons)
+            {
+                btn.gameObject.SetActive(unlocked);
+            }
+            else if (btn.TryGetComponent(out UnityEngine.UI.Button uiBtn))
+            {
+                uiBtn.interactable = unlocked;
+            }
+        }
+    }
+
     private void HandleButtonClicked(PlaceableItem clickedPrefab)
     {
-        if (placementController == null) return;
+        if (placementController == null || clickedPrefab) return;
+
+        if (ProgressionManager.Instance != null &&
+            !ProgressionManager.Instance.IsUpgradePurchased(clickedPrefab.requiredUnlockId))
+            return;
 
         // Clicking the active button toggles back to Move Mode
         if (placementController.selectedPrefab == clickedPrefab)

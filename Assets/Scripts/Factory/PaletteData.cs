@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 public enum ColorType
 {
-    BLANK,
+   // BLANK,
     RED,
     GREEN,
     BLUE
@@ -38,11 +38,11 @@ public class PaletteData
     public bool IsFull => slots.Count >= maxSlots;
 
 
-    //adding an initial color to palette when it is created/instatiated
-    public PaletteData(ColorType initialColor = ColorType.BLANK)
-    {
-        TryAddColor(initialColor);
-    }
+    // //adding an initial color to palette when it is created/instatiated
+    public PaletteData()
+     {
+        //TryAddColor(initialColor);
+     }
 
     public bool TryAddColor(ColorType color)
     {
@@ -63,7 +63,7 @@ public class PaletteData
         {
             switch(slots[i])
             {
-                case ColorType.BLANK: blanks++; break;
+                //case ColorType.BLANK: blanks++; break;
                 case ColorType.RED: reds++; break;
                 case ColorType.GREEN: greens++; break;
                 case ColorType.BLUE: blues++; break;
@@ -75,7 +75,7 @@ public class PaletteData
     {
         GetSlotsCounts(out int blanks, out int reds, out int greens, out int blues);
         int unique = 0;
-        if (blanks > 0) unique++;
+        //if (blanks > 0) unique++;
         if (reds > 0) unique++;
         if (greens > 0) unique++;
         if (blues > 0) unique++;

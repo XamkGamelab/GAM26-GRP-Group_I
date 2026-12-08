@@ -14,15 +14,52 @@ public class PlaceableItem : MonoBehaviour
     public string itemId = "belt";
     public float moneyCost = 10;
     public float powerCost = 5;
+    [Header("Local Machine Upgrades")]
+    public int level = 1;
+    public int maxLevel = 5;
+    public float baseUpgradeCost = 25f;
+    public float upgradeCostGrowth = 1.6f;
+    public float speedBonusPerLevel = 0.25f; // +25% per level
+
+    [Header("Skill Tree Unlock")]
+[Tooltip("Leave empty if unlocked from the start. Otherwise match UpgradeItem.id (e.g., unlock_red_stamper).")]
+public string requiredUnlockId = "";
+
+    public float TotalInvestedMoney { get; private set; }
+
+
 
     public Vector2Int GridPosition { get; private set; }
     public Vector2Int FacingDirection { get; private set; } = Vector2Int.right;
     public bool IsPlaced { get; private set; }
     public FactoryGridManager Grid { get; private set; }
 
+    public float NextUpgradeCost => Mathf.Round(baseUpgradeCost * Mathf.Pow(upgradeCostGrowth, level - 1));
+    public bool CanUpgrade => level < maxLevel;
+    public float LocalSpeedMultiplier => 1f + (level - 1) * speedBonusPerLevel;
+
     public event Action<Vector2Int, Vector2Int> OnPlacedEvent;
     public event Action OnRemovedEvent;
     public event Action<Vector2Int> OnDirectionChangedEvent;
+
+    private void Start()
+    {
+        TotalInvestedMoney = (float)moneyCost;
+    }
+
+    public bool TryUpgrade()
+    {
+        if (!CanUpgrade || ResourceManager.Instance == null) return false;
+
+        float cost = NextUpgradeCost;
+        if (!ResourceManager.Instance.TrySpendMoney(cost)) return false;
+
+        level++;
+        TotalInvestedMoney += cost;
+
+        AnalyticsManager.Instance?.TrackUpgradePurchased($"machine_{itemId}", level, cost, "money");
+        return true;
+    }
 
     public void OnPlaced(FactoryGridManager grid, Vector2Int cell, Vector2Int direction)
     {

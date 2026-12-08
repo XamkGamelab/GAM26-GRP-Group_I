@@ -75,15 +75,30 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
         // 2. Stamp the palette once it reaches the center
         if (!_hasStamped)
         {
+
+            SkillTarget colorTarget = stampColor switch
+            {
+                StamperColor.RED => SkillTarget.RedStampers,
+                StamperColor.GREEN => SkillTarget.GreenStampers,
+                StamperColor.BLUE => SkillTarget.BlueStampers,
+                _ => SkillTarget.None
+            };
+
+            float globalMult = ProgressionManager.Instance != null
+                ? ProgressionManager.Instance.GetGlobalMultiplier(colorTarget)
+                  * ProgressionManager.Instance.GetGlobalMultiplier(SkillTarget.AllStampers)
+                : 1f;
+
+            float effectiveStampDuration = stampDuration / (_placeable.LocalSpeedMultiplier * globalMult);
             _stampTimer += Time.deltaTime;
-            if (_stampTimer < stampDuration)
+            if (_stampTimer < effectiveStampDuration)
                 return;
 
             var data = _currentItem.Data;
-            bool canOverwriteBlank = data != null && data.IsFull && data.slots.Contains(ColorType.BLANK);
+           // bool canOverwriteBlank = data != null && data.IsFull && data.slots.Contains(ColorType.BLANK);
             bool hasEmptySlot = data != null && !data.IsFull;
 
-           if (!hasEmptySlot && !canOverwriteBlank)
+           if (!hasEmptySlot)
             {
                 // Full of real colors: pass straight through without costing power
                 _hasStamped = true;
@@ -94,10 +109,12 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
                 if (ResourceManager.Instance != null && !ResourceManager.Instance.TryConsumePower(actionPowerCost))
                     return;
 
-                if (canOverwriteBlank)
-                    data.slots.Remove(ColorType.BLANK);
+                // if (canOverwriteBlank)
+                //     data.slots.Remove(ColorType.BLANK);
 
                 _currentItem.TryAddColor(ToColorType(stampColor));
+                string resultColor = _currentItem.Data != null ? _currentItem.Data.GetResultLabel() : "Unknown";
+                AnalyticsManager.Instance?.TrackPaletteStamped(stampColor.ToString(), resultColor);
                 _hasStamped = true;
             }
         }

@@ -72,6 +72,10 @@ PrefabInstance:
       propertyPath: moneyCost
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 6276376595060030702, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
+      propertyPath: requiredUnlockId
+      value: unlock_red_stamper
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

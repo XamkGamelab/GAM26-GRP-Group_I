@@ -8,6 +8,8 @@ public class PaletteItem : MonoBehaviour
 
    private SpriteRenderer _spriteRenderer;
 
+   
+
    private void Awake()
    {
        _spriteRenderer = GetComponent<SpriteRenderer>();
@@ -23,7 +25,7 @@ public class PaletteItem : MonoBehaviour
            }
        else
            {
-               Data = new PaletteData(ColorType.BLANK);
+               Data = new PaletteData();
            }
        RefreshVisual();
    }

@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class ConveyorBelt : MonoBehaviour, IPaletteReceiver
 {
+
+    
   [Header("Belt Movement")]
     public float beltSpeed = 2.5f;
 
@@ -11,6 +13,7 @@ public class ConveyorBelt : MonoBehaviour, IPaletteReceiver
 
     [Header("Optional References")]
     public SellArea sellArea;
+
 
     private PlaceableItem _placeable;
     private readonly List<PaletteItem> _itemsOnBelt = new List<PaletteItem>();
@@ -58,6 +61,11 @@ public class ConveyorBelt : MonoBehaviour, IPaletteReceiver
             ? nextCenter
             : Vector3.Lerp(currentCenter, nextCenter, 0.25f);
 
+        float globalMult = ProgressionManager.Instance != null
+        ? ProgressionManager.Instance.GetGlobalMultiplier(SkillTarget.AllConveyors)
+        : 1f;
+        float effectiveSpeed = beltSpeed * _placeable.LocalSpeedMultiplier * globalMult;
+
         for (int i = _itemsOnBelt.Count - 1; i >= 0; i--)
         {
             PaletteItem item = _itemsOnBelt[i];
@@ -70,7 +78,7 @@ public class ConveyorBelt : MonoBehaviour, IPaletteReceiver
             item.transform.position = Vector3.MoveTowards(
                 item.transform.position,
                 targetPos,
-                beltSpeed * Time.deltaTime
+                effectiveSpeed * Time.deltaTime
             );
 
             if (sellArea != null && sellArea.ContainsWorldPoint(item.transform.position))

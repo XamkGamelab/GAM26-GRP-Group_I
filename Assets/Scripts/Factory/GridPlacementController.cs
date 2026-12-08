@@ -34,6 +34,9 @@ private Vector3 _pointerWorldPos;
     
 
     public event System.Action<PlaceableItem> OnSelectionChanged;
+    public PlaceableItem InspectedMachine { get; private set; }
+public event System.Action<PlaceableItem> OnMachineInspected;
+
 
     private void Awake()
     {
@@ -64,6 +67,19 @@ private Vector3 _pointerWorldPos;
             UpdateGhostPreview();
     }
 
+    public void SelectMachineToInspect(PlaceableItem item)
+{
+    InspectedMachine = item;
+    OnMachineInspected?.Invoke(InspectedMachine);
+}
+
+public void ClearInspectedMachine()
+{
+    if (InspectedMachine == null) return;
+    InspectedMachine = null;
+    OnMachineInspected?.Invoke(null);
+}
+
     // --- Automatically called by PlayerInput (Send Messages) ---
 
     public void OnPointerPosition(InputValue value)
@@ -84,16 +100,25 @@ private Vector3 _pointerWorldPos;
                 (ResourceManager.Instance == null ||
                 ResourceManager.Instance.TryPurchasePlaceable(selectedPrefab.moneyCost, selectedPrefab.powerCost)))
             {
-                gridManager.TrySpawnAndPlace(selectedPrefab, _hoveredCell, _currentDirection, out _);
+                if (gridManager.TrySpawnAndPlace(selectedPrefab, _hoveredCell, _currentDirection, out _))
+                    {
+                        AnalyticsManager.Instance?.TrackMachinePlaced(selectedPrefab.itemId, selectedPrefab.moneyCost, selectedPrefab.powerCost);
+                    }
             }
             return;
+            
         }
 
         // 2. Interact Mode: left-click an existing machine (e.g., PaletteGenerator)
-        if (gridManager.TryGetItemAt(_hoveredCell, out var item) &&
-            item.TryGetComponent(out PaletteGenerator generator))
+        if (gridManager.TryGetItemAt(_hoveredCell, out var item) )
         {
+            SelectMachineToInspect(item);
+            if(item.TryGetComponent(out PaletteGenerator generator))
             generator.GeneratePalette();
+        }
+        else
+        {
+            ClearInspectedMachine();
         }
     }
 
@@ -132,8 +157,10 @@ private Vector3 _pointerWorldPos;
     {
         if (_draggedItem != null)
             CancelDrag();
-        else
+        else if (selectedPrefab!=null)
             ClearSelection();
+        else
+        ClearInspectedMachine();
     }
 
     public void OnDrag(InputValue value)
@@ -229,6 +256,7 @@ private Vector3 _pointerWorldPos;
 
     public void SelectPrefab(PlaceableItem prefab)
     {
+        ClearInspectedMachine();
         if (_draggedItem != null) CancelDrag();
 
         selectedPrefab = prefab;

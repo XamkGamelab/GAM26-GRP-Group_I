@@ -4,7 +4,7 @@ public class PaletteGenerator : MonoBehaviour
 {
   [Header("Output")]
     public PaletteItem palettePrefab;
-    public ColorType initialColour = ColorType.BLANK;
+   // public ColorType initialColour = ColorType.BLANK;
     
 
     public float actionPowerCost = 20;
@@ -26,8 +26,13 @@ public class PaletteGenerator : MonoBehaviour
     {
         if (!autoGenerate || !_placeable.IsPlaced) return;
 
+        float globalMult = ProgressionManager.Instance != null
+        ? ProgressionManager.Instance.GetGlobalMultiplier(SkillTarget.PaletteGenerators)
+        : 1f;
+    float effectiveInterval = generateInterval / (_placeable.LocalSpeedMultiplier * globalMult);
+
         _timer += Time.deltaTime;
-        if (_timer >= generateInterval)
+        if (_timer >= effectiveInterval)
         {
             _timer = 0f;
             GeneratePalette();
@@ -53,7 +58,7 @@ public class PaletteGenerator : MonoBehaviour
         
         
         PaletteItem item = Instantiate(palettePrefab, spawnPos, Quaternion.identity);
-        item.Initialize(new PaletteData(initialColour));
+        item.Initialize(new PaletteData());
         receiver.AcceptPalette(item);
     }
    private bool TryResolveOutput(out IPaletteReceiver receiver, out Vector3 spawnPos)
