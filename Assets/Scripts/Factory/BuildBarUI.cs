@@ -81,7 +81,7 @@ public class BuildBarUI : MonoBehaviour
 
     private void HandleButtonClicked(PlaceableItem clickedPrefab)
     {
-        if (placementController == null || clickedPrefab) return;
+        if (placementController == null || clickedPrefab == null) return;
 
         if (ProgressionManager.Instance != null &&
             !ProgressionManager.Instance.IsUpgradePurchased(clickedPrefab.requiredUnlockId))
