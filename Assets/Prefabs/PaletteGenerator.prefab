@@ -67,7 +67,7 @@ MonoBehaviour:
   moneyCost: 10
   powerCost: 50
   level: 0
-  maxLevel: 100
+  maxLevel: 5
   baseUpgradeCost: 25
   upgradeCostGrowth: 1.6
   speedBonusPerLevel: 0.25
