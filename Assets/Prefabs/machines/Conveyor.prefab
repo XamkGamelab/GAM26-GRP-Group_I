@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 938990561160701794}
   - component: {fileID: 2314483640261448533}
   - component: {fileID: 8172219403970911892}
+  - component: {fileID: 1686552949950288685}
   m_Layer: 0
   m_Name: Conveyor
   m_TagString: Untagged
@@ -105,5 +106,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67f0cd3d401264f47b81b64152561ef6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableItem
+  itemName: 
+  moneyCost: 10
+  powerCost: 5
   gridPos: {x: 0, y: 0}
   facingDirection: {x: 0, y: 0}
+  Grid: {fileID: 0}
+--- !u!114 &1686552949950288685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6921940510731687882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e3cd57b15e1787429844b3edab047a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConveyorBelt

@@ -15,7 +15,7 @@ public class FactoryGridManager : MonoBehaviour
    //left click select prefab and right click sell prefab
    //checks for usable cells in the grid
    // min/max bounds
-//a singleton
+    //a singleton
     public static FactoryGridManager Instance {get; private set;}
     [Header("Grid")]
     public Grid grid;
