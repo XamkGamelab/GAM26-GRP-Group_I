@@ -9,6 +9,7 @@ public class PaletteGenerator : MonoBehaviour
 
     public float actionPowerCost = 20;
     private PlaceableItem _placeable;
+    public float EmptyPaletteValue = 1;
 
     [Header("Automation (Optional)")]
     public bool autoGenerate = false;
@@ -24,7 +25,9 @@ public class PaletteGenerator : MonoBehaviour
 
     private void Update()
     {
-        if (!autoGenerate || !_placeable.IsPlaced) return;
+        //if (!autoGenerate || !_placeable.IsPlaced) return;
+
+        if (!_placeable.IsPlaced || _placeable.level < 1) return ;
 
         float globalMult = ProgressionManager.Instance != null
         ? ProgressionManager.Instance.GetGlobalMultiplier(SkillTarget.PaletteGenerators)
@@ -37,6 +40,7 @@ public class PaletteGenerator : MonoBehaviour
             _timer = 0f;
             GeneratePalette();
         }
+        
     }
 
     
@@ -58,7 +62,7 @@ public class PaletteGenerator : MonoBehaviour
         
         
         PaletteItem item = Instantiate(palettePrefab, spawnPos, Quaternion.identity);
-        item.Initialize(new PaletteData());
+        item.Initialize(new PaletteData(EmptyPaletteValue), EmptyPaletteValue);
         receiver.AcceptPalette(item);
     }
    private bool TryResolveOutput(out IPaletteReceiver receiver, out Vector3 spawnPos)

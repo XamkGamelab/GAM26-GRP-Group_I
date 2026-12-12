@@ -47,8 +47,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaletteGenerator
   palettePrefab: {fileID: 6880336711184048943, guid: 4867f764183e8fc47a684d27acd31f0d, type: 3}
-  initialColour: 0
   actionPowerCost: 20
+  EmptyPaletteValue: 2
   autoGenerate: 0
   generateInterval: 2
 --- !u!114 &4337005590167453602
@@ -66,6 +66,12 @@ MonoBehaviour:
   itemId: palette_generator
   moneyCost: 10
   powerCost: 50
+  level: 0
+  maxLevel: 100
+  baseUpgradeCost: 25
+  upgradeCostGrowth: 1.6
+  speedBonusPerLevel: 0.25
+  requiredUnlockId: 
 --- !u!1 &3097827667494365236
 GameObject:
   m_ObjectHideFlags: 0

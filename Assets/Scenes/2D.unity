@@ -670,8 +670,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a9a24a3484b7143aa044e3427df1c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSessionManager
-  groupAStartingMoney: 100
-  groupAStartingMaxPower: 100
+  groupAStartingMoney: 1000
+  groupAStartingMaxPower: 1000
   groupBStartingMoney: 100
   groupBStartingMaxPower: 100
   groupBStartingRegen: 8
@@ -747,7 +747,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Unlock Blue Stamper
+  m_text: Unlock Red Stamper
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -7540,44 +7540,44 @@ MonoBehaviour:
   - upgradeId: gen_speed_1
     button: {fileID: 870997830}
     backgroundImage: {fileID: 870997831}
-    titleText: {fileID: 0}
-    levelText: {fileID: 0}
-    costText: {fileID: 0}
+    titleText: {fileID: 287398285}
+    levelText: {fileID: 1729366297}
+    costText: {fileID: 779003700}
     connectorLine: {fileID: 0}
-  - upgradeId: 
-    button: {fileID: 0}
+  - upgradeId: gen_speed_2
+    button: {fileID: 738319624}
     backgroundImage: {fileID: 0}
-    titleText: {fileID: 0}
-    levelText: {fileID: 0}
-    costText: {fileID: 0}
+    titleText: {fileID: 385615859}
+    levelText: {fileID: 1299220578}
+    costText: {fileID: 1744609832}
     connectorLine: {fileID: 0}
   - upgradeId: unlock_red_stamper
     button: {fileID: 2145055084}
     backgroundImage: {fileID: 2145055085}
-    titleText: {fileID: 0}
-    levelText: {fileID: 0}
-    costText: {fileID: 0}
+    titleText: {fileID: 145026912}
+    levelText: {fileID: 625022972}
+    costText: {fileID: 1424271059}
     connectorLine: {fileID: 0}
   - upgradeId: red_speed_1
     button: {fileID: 381429432}
     backgroundImage: {fileID: 0}
-    titleText: {fileID: 0}
-    levelText: {fileID: 0}
-    costText: {fileID: 0}
+    titleText: {fileID: 1651110970}
+    levelText: {fileID: 78561098}
+    costText: {fileID: 945772714}
     connectorLine: {fileID: 0}
   - upgradeId: red_speed_2
     button: {fileID: 616628863}
     backgroundImage: {fileID: 0}
-    titleText: {fileID: 0}
-    levelText: {fileID: 0}
-    costText: {fileID: 0}
+    titleText: {fileID: 2085609630}
+    levelText: {fileID: 288380131}
+    costText: {fileID: 852492013}
     connectorLine: {fileID: 0}
   - upgradeId: unlock_green_stamper
     button: {fileID: 961295173}
     backgroundImage: {fileID: 961295174}
-    titleText: {fileID: 0}
-    levelText: {fileID: 0}
-    costText: {fileID: 0}
+    titleText: {fileID: 1131793649}
+    levelText: {fileID: 1813637285}
+    costText: {fileID: 2036226757}
     connectorLine: {fileID: 0}
   - upgradeId: 
     button: {fileID: 0}
@@ -7596,9 +7596,9 @@ MonoBehaviour:
   - upgradeId: unlock_blue_stamper
     button: {fileID: 2029922541}
     backgroundImage: {fileID: 2029922542}
-    titleText: {fileID: 0}
-    levelText: {fileID: 0}
-    costText: {fileID: 0}
+    titleText: {fileID: 77656071}
+    levelText: {fileID: 1429664909}
+    costText: {fileID: 2003184017}
     connectorLine: {fileID: 0}
   - upgradeId: 
     button: {fileID: 0}

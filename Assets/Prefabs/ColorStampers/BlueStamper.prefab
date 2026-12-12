@@ -52,6 +52,14 @@ PrefabInstance:
       propertyPath: stampColor
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 3645416728172275537, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
+      propertyPath: stampDuration
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645416728172275537, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
+      propertyPath: stampBaseValue
+      value: 250
+      objectReference: {fileID: 0}
     - target: {fileID: 4593558784036304502, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -82,11 +90,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6276376595060030702, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
       propertyPath: moneyCost
-      value: 50
+      value: 2500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6276376595060030702, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
+      propertyPath: baseUpgradeCost
+      value: 5000
       objectReference: {fileID: 0}
     - target: {fileID: 6276376595060030702, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
       propertyPath: requiredUnlockId
       value: unlock_blue_stamper
+      objectReference: {fileID: 0}
+    - target: {fileID: 6276376595060030702, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
+      propertyPath: upgradeCostGrowth
+      value: 1.15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

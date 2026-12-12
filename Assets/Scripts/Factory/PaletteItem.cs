@@ -17,7 +17,7 @@ public class PaletteItem : MonoBehaviour
 
 
     //when palette is created ensures it holds the data 
-   public void Initialize(PaletteData data)
+   public void Initialize(PaletteData data, float emptyPalVal)
    {
        if (data != null)
            {
@@ -25,15 +25,15 @@ public class PaletteItem : MonoBehaviour
            }
        else
            {
-               Data = new PaletteData();
+               Data = new PaletteData(emptyPalVal);
            }
        RefreshVisual();
    }
     //tries to add color into data and reports back if succeeded
-    public bool TryAddColor(ColorType colour)
+    public bool TryAddColor(ColorType colour, float StampBV)
     {
-        if (Data == null) Data = new PaletteData();
-        bool added = Data.TryAddColor(colour);
+        //if (Data == null) Data = new PaletteData();
+        bool added = Data.TryAddColor(colour, StampBV);
         if (added) RefreshVisual();
         return added;
     }

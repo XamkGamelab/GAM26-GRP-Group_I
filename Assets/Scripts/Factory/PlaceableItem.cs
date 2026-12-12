@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public interface IPaletteReceiver
@@ -15,10 +16,10 @@ public class PlaceableItem : MonoBehaviour
     public float moneyCost = 10;
     public float powerCost = 5;
     [Header("Local Machine Upgrades")]
-    public int level = 1;
-    public int maxLevel = 5;
-    public float baseUpgradeCost = 25f;
-    public float upgradeCostGrowth = 1.6f;
+    public int level = 0;
+    public int maxLevel = 100;
+    public float baseUpgradeCost = 5f;
+    public float upgradeCostGrowth = 1.15f;
     public float speedBonusPerLevel = 0.25f; // +25% per level
 
     [Header("Skill Tree Unlock")]
@@ -31,12 +32,14 @@ public string requiredUnlockId = "";
 
     public Vector2Int GridPosition { get; private set; }
     public Vector2Int FacingDirection { get; private set; } = Vector2Int.right;
+
+ 
     public bool IsPlaced { get; private set; }
     public FactoryGridManager Grid { get; private set; }
 
-    public float NextUpgradeCost => Mathf.Round(baseUpgradeCost * Mathf.Pow(upgradeCostGrowth, level - 1));
+    public float NextUpgradeCost => Mathf.Round(baseUpgradeCost * Mathf.Pow(upgradeCostGrowth, level ));
     public bool CanUpgrade => level < maxLevel;
-    public float LocalSpeedMultiplier => 1f + (level - 1) * speedBonusPerLevel;
+    public float LocalSpeedMultiplier => 1f + (level) * speedBonusPerLevel;
 
     public event Action<Vector2Int, Vector2Int> OnPlacedEvent;
     public event Action OnRemovedEvent;
@@ -55,6 +58,12 @@ public string requiredUnlockId = "";
         if (!ResourceManager.Instance.TrySpendMoney(cost)) return false;
 
         level++;
+
+        if (itemId == "color_stamper_blue" || itemId == "color_stamper_green" || itemId == "color_stamper_red")
+            {
+                GetComponentInParent<ColorStamper>().RaiseStampValue(level); 
+            }
+
         TotalInvestedMoney += cost;
 
         AnalyticsManager.Instance?.TrackUpgradePurchased($"machine_{itemId}", level, cost, "money");
@@ -73,9 +82,13 @@ public string requiredUnlockId = "";
 
     public void OnRemoved()
     {
+
         IsPlaced = false;
         OnRemovedEvent?.Invoke();
+   
     }
+
+
 
     public void SetDirection(Vector2Int direction)
     {

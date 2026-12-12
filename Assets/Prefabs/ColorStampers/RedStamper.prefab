@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3645416728172275537, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
+      propertyPath: stampDuration
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4593558784036304502, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
       propertyPath: m_Color.b
       value: 0.00785167
@@ -73,8 +77,16 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6276376595060030702, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
+      propertyPath: baseUpgradeCost
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6276376595060030702, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
       propertyPath: requiredUnlockId
       value: unlock_red_stamper
+      objectReference: {fileID: 0}
+    - target: {fileID: 6276376595060030702, guid: 2d6f399b3aa8ce249b0e649e3295776a, type: 3}
+      propertyPath: upgradeCostGrowth
+      value: 1.15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

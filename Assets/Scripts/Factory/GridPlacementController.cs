@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using static UnityEditor.Progress;
 
 public class GridPlacementController : MonoBehaviour
 {
@@ -31,7 +32,9 @@ private Vector3 _pointerWorldPos;
     private Color _draggedOriginalColor;
     private Vector2Int _dragOriginCell;
     private Vector2Int _dragOriginDirection;
-    
+
+    private ConveyorBelt _draggedPaletteItem;
+    private ColorStamper _draggedPalette;
 
     public event System.Action<PlaceableItem> OnSelectionChanged;
     public PlaceableItem InspectedMachine { get; private set; }
@@ -62,8 +65,10 @@ public event System.Action<PlaceableItem> OnMachineInspected;
         _hoveredCell = gridManager.WorldToCell(_pointerWorldPos);
 
         if (_draggedItem != null)
+            
             UpdateDraggedItem(_pointerWorldPos);
-        else
+            
+            else  
             UpdateGhostPreview();
     }
 
@@ -182,6 +187,8 @@ public void ClearInspectedMachine()
         if (gridManager.TryLiftFromCell(_hoveredCell, out var item))
         {
             _draggedItem = item;
+            _draggedPaletteItem = _draggedItem.GetComponentInParent<ConveyorBelt>();
+            _draggedPalette = _draggedItem.GetComponentInParent<ColorStamper>();
             _dragOriginCell = _hoveredCell;
             _dragOriginDirection = item.FacingDirection;
 
@@ -198,16 +205,23 @@ public void ClearInspectedMachine()
         bool overSellArea = !_isPointerOverUI && sellArea != null && sellArea.ContainsWorldPoint(_pointerWorldPos);
         sellArea?.SetHighlighted(false);
         RestoreDraggedVisual();
-
+        
         if (overSellArea)
             sellArea.SellPlaceable(_draggedItem);
         else if (!_isPointerOverUI && gridManager.CanPlaceAt(_hoveredCell))
             gridManager.TryPlaceExisting(_draggedItem, _hoveredCell, _draggedItem.FacingDirection);
-        else
-            gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection);
+        else if (_draggedPaletteItem != null)
+                gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection, _draggedPaletteItem);
+        else if (_draggedPalette != null)
+                 gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection, null, _draggedPalette);
+        else gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection);
 
-        _draggedItem = null;
+
+
+       _draggedItem = null;
         _draggedRenderer = null;
+        _draggedPaletteItem = null;
+        _draggedPalette = null;
     }
 
     
@@ -219,10 +233,17 @@ public void ClearInspectedMachine()
 
         sellArea?.SetHighlighted(false);
         RestoreDraggedVisual();
-        gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection);
+        if (_draggedPaletteItem != null)
+        { gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection, _draggedPaletteItem); }
+        else if (_draggedPalette != null)
+        { gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection, null, _draggedPalette); }
+        else
+        { gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection); }
 
         _draggedItem = null;
         _draggedRenderer = null;
+        _draggedPaletteItem = null;
+        _draggedPalette = null;
     }
 
     private void UpdateDraggedItem(Vector3 pointerWorldPos)
@@ -240,10 +261,28 @@ public void ClearInspectedMachine()
         _draggedItem.transform.position = insideGrid
             ? gridManager.CellToWorldCenter(_hoveredCell)
             : new Vector3(pointerWorldPos.x, pointerWorldPos.y, 0f);
-
+        if (_draggedPaletteItem != null) 
+        { 
+            foreach (var objects in _draggedPaletteItem._itemsOnBelt)
+            {
+                objects.transform.position =insideGrid
+                ? gridManager.CellToWorldCenter(_hoveredCell)
+                : new Vector3(pointerWorldPos.x, pointerWorldPos.y, 0f);
+            }
+        }
+        if (_draggedPalette != null)
+        {
+            if (_draggedPalette._currentItem != null)
+            {
+                _draggedPalette._currentItem.transform.position = insideGrid
+               ? gridManager.CellToWorldCenter(_hoveredCell)
+               : new Vector3(pointerWorldPos.x, pointerWorldPos.y, 0f);
+            }
+        }
+       
         if (_draggedRenderer != null)
             _draggedRenderer.color = canDrop ? validColor : invalidColor;
-            if(overSellArea) _draggedRenderer.color = sellColor;
+        if(overSellArea) _draggedRenderer.color = sellColor;
     }
 
     private void RestoreDraggedVisual()

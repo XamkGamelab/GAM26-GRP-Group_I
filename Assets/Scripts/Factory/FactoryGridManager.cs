@@ -67,12 +67,28 @@ public class FactoryGridManager : MonoBehaviour
     /// <summary>
     /// Registers an already-existing PlaceableItem (useful when dropping a dragged item).
     /// </summary>
-    public bool TryPlaceExisting(PlaceableItem item, Vector2Int cell, Vector2Int direction)
+    public bool TryPlaceExisting(PlaceableItem item, Vector2Int cell, Vector2Int direction, ConveyorBelt palette = null, ColorStamper _palette = null)
     {
         if (item == null || !CanPlaceAt(cell)) return false;
 
         _placedItems[cell] = item;
         item.transform.position = CellToWorldCenter(cell);
+        if (palette != null) 
+        { 
+            
+            foreach (var objects in palette._itemsOnBelt)
+            {
+                objects.transform.position = CellToWorldCenter(cell);
+            }
+        }
+        // item.transform.position = CellToWorldCenter(cell);
+        if (_palette != null)
+        {
+            if (_palette._currentItem != null) 
+            {
+                _palette._currentItem.transform.position = CellToWorldCenter(cell);
+            } 
+        }
         item.OnPlaced(this, cell, direction);
         SyncPowerLoad();
         return true;
@@ -101,9 +117,18 @@ public class FactoryGridManager : MonoBehaviour
         if (TryLiftFromCell(cell, out var item))
         {
             ResourceManager.Instance?.RefundPlaceable(item.moneyCost);
-            
-            Destroy(item.gameObject);
-            
+            if (item.itemId == "belt") 
+            {
+                item.GetComponentInParent<ConveyorBelt>().DeleteItemsOnRemove();
+                Destroy(item.gameObject);
+            }
+            else if (item.itemId == "color_stamper_red" || item.itemId == "color_stamper_green" || item.itemId == "color_stamper_blue")
+            {
+                item.GetComponentInParent<ColorStamper>().HandleRemoved();
+                Destroy(item.gameObject);
+            }
+            else Destroy(item.gameObject);
+
             return true;
         }
         return false;

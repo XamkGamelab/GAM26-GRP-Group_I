@@ -16,7 +16,7 @@ public class ConveyorBelt : MonoBehaviour, IPaletteReceiver
 
 
     private PlaceableItem _placeable;
-    private readonly List<PaletteItem> _itemsOnBelt = new List<PaletteItem>();
+    public readonly List<PaletteItem> _itemsOnBelt = new List<PaletteItem>();
 
     public bool CanAcceptPalette => maxItemsOnTile <= 0 || _itemsOnBelt.Count < maxItemsOnTile;
 
@@ -59,7 +59,7 @@ public class ConveyorBelt : MonoBehaviour, IPaletteReceiver
         // Use 0.25f if your palettes are 0.5x0.5 so they stop flush inside the tile
         Vector3 targetPos = canAdvanceToNext
             ? nextCenter
-            : Vector3.Lerp(currentCenter, nextCenter, 0.25f);
+            : Vector3.Lerp(currentCenter, nextCenter, 0f);
 
         float globalMult = ProgressionManager.Instance != null
         ? ProgressionManager.Instance.GetGlobalMultiplier(SkillTarget.AllConveyors)
@@ -89,13 +89,24 @@ public class ConveyorBelt : MonoBehaviour, IPaletteReceiver
             }
 
             if (canAdvanceToNext &&
-                Vector3.Distance(item.transform.position, nextCenter) <= 0.02f &&
+                Vector3.Distance(item.transform.position, nextCenter) <= 0.75f &&
                 nextReceiver.AcceptPalette(item))
             {
                 _itemsOnBelt.RemoveAt(i);
             }
         }
     }
-    
-    
+
+    public void DeleteItemsOnRemove()
+    {
+        if (_itemsOnBelt.Count > 0)
+        {
+            foreach (var item in _itemsOnBelt)
+            {
+                Destroy(item.gameObject);
+            }
+        }
+        else return;
+       
+    }
 }

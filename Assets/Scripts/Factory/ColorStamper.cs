@@ -1,3 +1,6 @@
+using System;
+using System.Diagnostics.Metrics;
+using Unity.Mathematics;
 using UnityEngine;
 
 
@@ -11,6 +14,7 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
 {
    [Header("Stamper Settings")]
     public StamperColor stampColor = StamperColor.RED;
+    public float stampBaseValue = 5f;
     public float moveSpeed = 2.5f;
     public float stampDuration = 0.25f;
     public float actionPowerCost = 20f;
@@ -18,30 +22,33 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
     public SellArea sellArea;
 
     private PlaceableItem _placeable;
-    private PaletteItem _currentItem;
+    public PaletteItem _currentItem;
     private bool _hasStamped;
     private float _stampTimer;
+
+    private float OGStampValue;
 
     
     public bool CanAcceptPalette => _currentItem == null && _placeable != null && _placeable.IsPlaced;
 
     private void Awake()
     {
+        OGStampValue = stampBaseValue;
         _placeable = GetComponent<PlaceableItem>();
         if (sellArea == null)
             sellArea = FindAnyObjectByType<SellArea>();
 
     }
 
-    private void OnEnable()
-    {
-        _placeable.OnRemovedEvent += HandleRemoved;
-    }
+    ////private void OnEnable()
+    ////{
+    ////    _placeable.OnRemovedEvent += HandleRemoved;
+    ////}
 
-    private void OnDisable()
-    {
-        _placeable.OnRemovedEvent -= HandleRemoved;
-    }
+    //private void OnDisable()
+    //{
+    //    _placeable.OnRemovedEvent -= HandleRemoved;
+    //}
 
     public bool AcceptPalette(PaletteItem item)
     {
@@ -52,6 +59,50 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
         _hasStamped = false;
         _stampTimer = 0f;
         return true;
+    }
+
+    public void RaiseStampValue(float level)
+    {
+        if (level <= 9)
+        {
+            stampBaseValue = (level + OGStampValue)* 1;
+        }
+        else if (level <= 19)
+        {
+            stampBaseValue = (level + OGStampValue) * 1.1f;
+        }
+        else if (level <= 29)
+        {
+            stampBaseValue = (level + OGStampValue) * 1.3f;
+        }
+        else if (level <= 39)
+        {
+            stampBaseValue = (level + OGStampValue) * 1.6f;
+        }
+        else if (level <= 49)
+        {
+            stampBaseValue = (level + OGStampValue) * 2f;
+        }
+        else if (level <= 59)
+        {
+            stampBaseValue = (level + OGStampValue) * 2.5f;
+        }
+        else if (level <= 69)
+        {
+            stampBaseValue = (level + OGStampValue) * 3.1f;
+        }
+        else if (level <= 79)
+        {
+            stampBaseValue = (level + OGStampValue) * 3.8f;
+        }
+        else if (level <= 89)
+        {
+            stampBaseValue = (level + OGStampValue) * 4.6f;
+        }
+        else if (level <= 100)
+        {
+            stampBaseValue = (level + OGStampValue) * 5.5f;
+        }
     }
 
     private void Update()
@@ -112,7 +163,7 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
                 // if (canOverwriteBlank)
                 //     data.slots.Remove(ColorType.BLANK);
 
-                _currentItem.TryAddColor(ToColorType(stampColor));
+                _currentItem.TryAddColor(ToColorType(stampColor), stampBaseValue);
                 string resultColor = _currentItem.Data != null ? _currentItem.Data.GetResultLabel() : "Unknown";
                 AnalyticsManager.Instance?.TrackPaletteStamped(stampColor.ToString(), resultColor);
                 _hasStamped = true;
@@ -161,7 +212,7 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
         };
     }
 
-    private void HandleRemoved()
+    public void HandleRemoved()
     {
         if (_currentItem != null)
         {
