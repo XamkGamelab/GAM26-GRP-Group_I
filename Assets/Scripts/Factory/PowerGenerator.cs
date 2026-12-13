@@ -12,7 +12,46 @@ public class PowerGenerator : MonoBehaviour
     private void Awake()
     {
         _placeable = GetComponent<PlaceableItem>();
+
     }
+
+
+    public void RaiseGeneration(float level)
+    {
+        if (level <= 100)
+        {
+            HandleRemoved();
+            capacityBonus = (level + capacityBonus) * 1.01f;
+            regenBonus = (regenBonus) * (1f + _placeable.speedBonusPerLevel);
+            HandlePlaced(new Vector2Int(0,0) , new Vector2Int(0, 0));
+            _placeable.speedBonusPerLevel = _placeable.speedBonusPerLevel * (1f + _placeable.speedBonusPerLevel);
+        }
+        //else if (level <= 49)
+        //{
+        //    HandleRemoved();
+        //    capacityBonus = (level + capacityBonus) * 1.02f;
+        //    regenBonus = (level + regenBonus) * 1.02f;
+        //    HandlePlaced(new Vector2Int(0, 0), new Vector2Int(0, 0));
+        //    _placeable.speedBonusPerLevel = _placeable.speedBonusPerLevel * (1 + _placeable.speedBonusPerLevel);
+        //}
+        //else if (level <= 74)
+        //{
+        //    HandleRemoved();
+        //    capacityBonus = (level + capacityBonus) * 1.03f;
+        //    regenBonus = (level + regenBonus) * 1.03f;
+        //    HandlePlaced(new Vector2Int(0, 0), new Vector2Int(0, 0));
+        //    _placeable.speedBonusPerLevel = _placeable.speedBonusPerLevel * (1 + _placeable.speedBonusPerLevel);
+        //}
+        //else if (level <= 100)
+        //{
+        //    HandleRemoved();
+        //    capacityBonus = (level + capacityBonus) * 1.04f;
+        //    regenBonus = (level + regenBonus) * 0.04f;
+        //    HandlePlaced(new Vector2Int(0, 0), new Vector2Int(0, 0));
+        //    _placeable.speedBonusPerLevel = _placeable.speedBonusPerLevel * (1 + _placeable.speedBonusPerLevel);
+        //}
+    }
+
 
     private void OnEnable()
     {

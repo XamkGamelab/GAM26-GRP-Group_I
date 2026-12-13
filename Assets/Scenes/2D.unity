@@ -1081,9 +1081,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a9a24a3484b7143aa044e3427df1c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSessionManager
-  groupAStartingMoney: 1000
-  groupAStartingMaxPower: 1000
-  groupBStartingMoney: 100
+  groupAStartingMoney: 2000
+  groupAStartingMaxPower: 100
+  groupBStartingMoney: 1000
   groupBStartingMaxPower: 100
   groupBStartingRegen: 8
 --- !u!4 &120789741
@@ -1410,7 +1410,7 @@ MonoBehaviour:
     target: 1
     prerequisiteId: unlock_red_stamper
     effectType: 3
-    baseCost: 50
+    baseCost: 300
     costGrowth: 1
     effectPerLevel: 0.1
     maxLevel: 1
@@ -1420,29 +1420,29 @@ MonoBehaviour:
     target: 1
     prerequisiteId: unlock_green_stamper
     effectType: 3
-    baseCost: 120
+    baseCost: 1000
     costGrowth: 1
     effectPerLevel: 0.1
     maxLevel: 1
     level: 0
   - id: gen_speed_1
-    displayName: Generator Speed +10%
+    displayName: Generator Speed +15%
     target: 2
     prerequisiteId: palette_value_1
     effectType: 3
-    baseCost: 60
+    baseCost: 100
     costGrowth: 1
-    effectPerLevel: 0.1
+    effectPerLevel: 0.15
     maxLevel: 1
     level: 0
   - id: gen_speed_2
-    displayName: Generator Speed +10% II
+    displayName: Generator Speed +15% II
     target: 2
     prerequisiteId: gen_speed_1
     effectType: 3
     baseCost: 150
     costGrowth: 1
-    effectPerLevel: 0.1
+    effectPerLevel: 0.15
     maxLevel: 1
     level: 0
   - id: palette_value_1
@@ -1450,7 +1450,7 @@ MonoBehaviour:
     target: 2
     prerequisiteId: unlock_red_stamper
     effectType: 4
-    baseCost: 400
+    baseCost: 50
     costGrowth: 1
     effectPerLevel: 1
     maxLevel: 1
@@ -1460,7 +1460,7 @@ MonoBehaviour:
     target: 2
     prerequisiteId: palette_value_1
     effectType: 4
-    baseCost: 400
+    baseCost: 100
     costGrowth: 1
     effectPerLevel: 2
     maxLevel: 1
@@ -1469,7 +1469,7 @@ MonoBehaviour:
     displayName: First color on palette +20% value
     target: 2
     prerequisiteId: gen_speed_2
-    effectType: 3
+    effectType: 5
     baseCost: 400
     costGrowth: 1
     effectPerLevel: 0.2
@@ -1479,30 +1479,30 @@ MonoBehaviour:
     displayName: Unlock Red Stamper
     target: 0
     prerequisiteId: 
-    effectType: 4
+    effectType: 6
     baseCost: 75
     costGrowth: 1
     effectPerLevel: 0
     maxLevel: 1
     level: 0
   - id: red_speed_1
-    displayName: Red Speed +10%
+    displayName: Red Speed +15%
     target: 3
     prerequisiteId: unlock_red_stamper
     effectType: 3
     baseCost: 100
     costGrowth: 1
-    effectPerLevel: 0.25
+    effectPerLevel: 0.15
     maxLevel: 1
     level: 0
   - id: red_speed_2
-    displayName: Red Speed +10% II
+    displayName: Red Speed +15% II
     target: 3
     prerequisiteId: red_speed_1
     effectType: 3
     baseCost: 200
     costGrowth: 1
-    effectPerLevel: 0.25
+    effectPerLevel: 0.15
     maxLevel: 1
     level: 0
   - id: red_value_1
@@ -1516,83 +1516,143 @@ MonoBehaviour:
     maxLevel: 1
     level: 0
   - id: red_last_bonus
-    displayName: last color added red +20% sell value
+    displayName: when last color added is red +20% total value
     target: 3
     prerequisiteId: red_value_1
-    effectType: 3
-    baseCost: 200
+    effectType: 5
+    baseCost: 300
     costGrowth: 1
     effectPerLevel: 0.2
     maxLevel: 1
     level: 0
   - id: red_mult_bonus
-    displayName: 2+ red on palette +15% sell value
+    displayName: when 2+ red on a palette +15% total value
     target: 3
     prerequisiteId: red_speed_2
-    effectType: 3
-    baseCost: 200
+    effectType: 5
+    baseCost: 300
     costGrowth: 1
-    effectPerLevel: 0.2
+    effectPerLevel: 0.15
     maxLevel: 1
     level: 0
   - id: unlock_green_stamper
     displayName: Unlock Green Stamper
     target: 0
     prerequisiteId: belt_speed_1
-    effectType: 4
-    baseCost: 125
+    effectType: 6
+    baseCost: 500
     costGrowth: 1
     effectPerLevel: 0
     maxLevel: 1
     level: 0
   - id: green_speed_1
-    displayName: Green Speed +10%
+    displayName: Green Speed +15% I
     target: 4
     prerequisiteId: unlock_green_stamper
     effectType: 3
-    baseCost: 150
+    baseCost: 600
     costGrowth: 1
-    effectPerLevel: 0.25
+    effectPerLevel: 0.15
     maxLevel: 1
     level: 0
   - id: green_speed_2
-    displayName: Green Speed +10% II
+    displayName: Green Speed +15% II
     target: 4
     prerequisiteId: green_speed_1
     effectType: 3
-    baseCost: 300
+    baseCost: 900
     costGrowth: 1
-    effectPerLevel: 0.25
+    effectPerLevel: 0.15
+    maxLevel: 1
+    level: 0
+  - id: green_value_1
+    displayName: Green value +15% I
+    target: 4
+    prerequisiteId: green_speed_1
+    effectType: 4
+    baseCost: 900
+    costGrowth: 1
+    effectPerLevel: 0.15
+    maxLevel: 1
+    level: 0
+  - id: green_value_2
+    displayName: Green value +15% II
+    target: 4
+    prerequisiteId: green_value_1
+    effectType: 4
+    baseCost: 1500
+    costGrowth: 1
+    effectPerLevel: 0.15
+    maxLevel: 1
+    level: 0
+  - id: green_mult_bonus
+    displayName: when 2+ green on a palette +15% total value
+    target: 4
+    prerequisiteId: green_speed_2
+    effectType: 5
+    baseCost: 1500
+    costGrowth: 1
+    effectPerLevel: 0.15
     maxLevel: 1
     level: 0
   - id: unlock_blue_stamper
     displayName: Unlock Blue Stamper
     target: 0
     prerequisiteId: belt_speed_2
-    effectType: 4
-    baseCost: 175
+    effectType: 6
+    baseCost: 2000
     costGrowth: 1
     effectPerLevel: 0
     maxLevel: 1
     level: 0
   - id: blue_speed_1
-    displayName: Blue Speed +10%
+    displayName: Blue Speed +15%
     target: 5
     prerequisiteId: unlock_blue_stamper
     effectType: 3
-    baseCost: 225
+    baseCost: 2500
     costGrowth: 1
-    effectPerLevel: 0.25
+    effectPerLevel: 0.15
     maxLevel: 1
     level: 0
   - id: blue_speed_2
-    displayName: Blue Speed +10% II
+    displayName: Blue Speed +15% II
     target: 5
     prerequisiteId: blue_speed_1
     effectType: 3
-    baseCost: 400
+    baseCost: 3500
     costGrowth: 1
-    effectPerLevel: 0.25
+    effectPerLevel: 0.15
+    maxLevel: 1
+    level: 0
+  - id: blue_value_1
+    displayName: Blue value +15% I
+    target: 5
+    prerequisiteId: blue_speed_1
+    effectType: 4
+    baseCost: 3500
+    costGrowth: 1
+    effectPerLevel: 0.15
+    maxLevel: 1
+    level: 0
+  - id: blue_value_2
+    displayName: Blue value +15% II
+    target: 5
+    prerequisiteId: blue_value_1
+    effectType: 4
+    baseCost: 4250
+    costGrowth: 1
+    effectPerLevel: 0.15
+    maxLevel: 1
+    level: 0
+  - id: blue_mult_bonus
+    displayName: when 2+ blue on a palette +15% total value
+    target: 5
+    prerequisiteId: blue_speed_2
+    effectType: 5
+    baseCost: 4250
+    costGrowth: 1
+    effectPerLevel: 0.15
     maxLevel: 1
     level: 0
   milestones:
@@ -3234,9 +3294,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -4665,9 +4725,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -5863,7 +5923,7 @@ GameObject:
   - component: {fileID: 776477703}
   - component: {fileID: 776477702}
   m_Layer: 5
-  m_Name: green_speed_2 (2)
+  m_Name: green_value_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5912,9 +5972,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -6446,9 +6506,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -7563,9 +7623,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -8176,9 +8236,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -9043,9 +9103,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
+    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -9339,9 +9399,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -9779,7 +9839,7 @@ GameObject:
   - component: {fileID: 1219661886}
   - component: {fileID: 1219661885}
   m_Layer: 5
-  m_Name: blue_speed_2 (1)
+  m_Name: blue_value_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9828,9 +9888,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
+    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -11106,9 +11166,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
+    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -11229,9 +11289,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -11985,7 +12045,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.4528302, g: 0.4528302, b: 0.4528302, a: 0.9647059}
+  m_Color: {r: 0.4528302, g: 0.4528302, b: 0.4528302, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -13112,28 +13172,28 @@ MonoBehaviour:
     connectorLine: {fileID: 0}
   - upgradeId: gen_speed_2
     button: {fileID: 738319624}
-    backgroundImage: {fileID: 0}
+    backgroundImage: {fileID: 738319625}
     titleText: {fileID: 385615859}
     levelText: {fileID: 1299220578}
     costText: {fileID: 1744609832}
     connectorLine: {fileID: 0}
   - upgradeId: palette_value_1
     button: {fileID: 1427323367}
-    backgroundImage: {fileID: 0}
+    backgroundImage: {fileID: 1427323368}
     titleText: {fileID: 956647438}
     levelText: {fileID: 1637535815}
     costText: {fileID: 77910412}
     connectorLine: {fileID: 0}
   - upgradeId: palette_value_2
     button: {fileID: 702063687}
-    backgroundImage: {fileID: 0}
+    backgroundImage: {fileID: 702063688}
     titleText: {fileID: 135924667}
     levelText: {fileID: 1637535815}
     costText: {fileID: 1361021399}
     connectorLine: {fileID: 0}
   - upgradeId: palette_first_slot_bonus
     button: {fileID: 708009910}
-    backgroundImage: {fileID: 0}
+    backgroundImage: {fileID: 708009911}
     titleText: {fileID: 928563664}
     levelText: {fileID: 1419730010}
     costText: {fileID: 872160053}
@@ -13147,35 +13207,35 @@ MonoBehaviour:
     connectorLine: {fileID: 0}
   - upgradeId: red_speed_1
     button: {fileID: 381429432}
-    backgroundImage: {fileID: 0}
+    backgroundImage: {fileID: 381429433}
     titleText: {fileID: 1651110970}
     levelText: {fileID: 78561098}
     costText: {fileID: 945772714}
     connectorLine: {fileID: 0}
   - upgradeId: red_speed_2
     button: {fileID: 616628863}
-    backgroundImage: {fileID: 0}
+    backgroundImage: {fileID: 616628864}
     titleText: {fileID: 2085609630}
     levelText: {fileID: 288380131}
     costText: {fileID: 852492013}
     connectorLine: {fileID: 0}
   - upgradeId: red_value_1
     button: {fileID: 937010830}
-    backgroundImage: {fileID: 0}
+    backgroundImage: {fileID: 937010831}
     titleText: {fileID: 1367278566}
     levelText: {fileID: 958147383}
     costText: {fileID: 530330658}
     connectorLine: {fileID: 0}
   - upgradeId: red_last_bonus
     button: {fileID: 1106861153}
-    backgroundImage: {fileID: 0}
+    backgroundImage: {fileID: 1106861154}
     titleText: {fileID: 562085685}
     levelText: {fileID: 873118389}
     costText: {fileID: 636529770}
     connectorLine: {fileID: 0}
   - upgradeId: red_mult_bonus
     button: {fileID: 800665386}
-    backgroundImage: {fileID: 0}
+    backgroundImage: {fileID: 800665387}
     titleText: {fileID: 615089224}
     levelText: {fileID: 16042574}
     costText: {fileID: 1640643558}
@@ -13187,6 +13247,41 @@ MonoBehaviour:
     levelText: {fileID: 1813637285}
     costText: {fileID: 2036226757}
     connectorLine: {fileID: 0}
+  - upgradeId: green_speed_1
+    button: {fileID: 1516508392}
+    backgroundImage: {fileID: 1516508393}
+    titleText: {fileID: 970113575}
+    levelText: {fileID: 1261166390}
+    costText: {fileID: 1614308391}
+    connectorLine: {fileID: 0}
+  - upgradeId: green_speed_2
+    button: {fileID: 1345743999}
+    backgroundImage: {fileID: 1345744000}
+    titleText: {fileID: 1957746557}
+    levelText: {fileID: 226809739}
+    costText: {fileID: 2111417572}
+    connectorLine: {fileID: 0}
+  - upgradeId: green_value_1
+    button: {fileID: 1661564972}
+    backgroundImage: {fileID: 1661564973}
+    titleText: {fileID: 231734701}
+    levelText: {fileID: 1367699958}
+    costText: {fileID: 986442942}
+    connectorLine: {fileID: 0}
+  - upgradeId: green_value_2
+    button: {fileID: 776477702}
+    backgroundImage: {fileID: 776477703}
+    titleText: {fileID: 1406269681}
+    levelText: {fileID: 165433136}
+    costText: {fileID: 726137365}
+    connectorLine: {fileID: 0}
+  - upgradeId: green_mult_bonus
+    button: {fileID: 1534378509}
+    backgroundImage: {fileID: 1534378510}
+    titleText: {fileID: 119257501}
+    levelText: {fileID: 1039395166}
+    costText: {fileID: 1782792200}
+    connectorLine: {fileID: 0}
   - upgradeId: unlock_blue_stamper
     button: {fileID: 2029922541}
     backgroundImage: {fileID: 2029922542}
@@ -13194,12 +13289,47 @@ MonoBehaviour:
     levelText: {fileID: 1429664909}
     costText: {fileID: 2003184017}
     connectorLine: {fileID: 0}
-  lockedColor: {r: 0.25, g: 0.25, b: 0.28, a: 1}
-  unaffordableColor: {r: 0.45, g: 0.3, b: 0.3, a: 1}
-  affordableColor: {r: 0.2, g: 0.58, b: 0.32, a: 1}
-  maxedColor: {r: 0.75, g: 0.62, b: 0.2, a: 1}
+  - upgradeId: blue_speed_1
+    button: {fileID: 1333160594}
+    backgroundImage: {fileID: 1333160595}
+    titleText: {fileID: 323506675}
+    levelText: {fileID: 1639479643}
+    costText: {fileID: 1534880389}
+    connectorLine: {fileID: 0}
+  - upgradeId: blue_speed_2
+    button: {fileID: 1056719829}
+    backgroundImage: {fileID: 1056719830}
+    titleText: {fileID: 1240956587}
+    levelText: {fileID: 1569517125}
+    costText: {fileID: 1044081606}
+    connectorLine: {fileID: 0}
+  - upgradeId: blue_value_1
+    button: {fileID: 1219661885}
+    backgroundImage: {fileID: 1219661886}
+    titleText: {fileID: 1912173934}
+    levelText: {fileID: 490294227}
+    costText: {fileID: 314970803}
+    connectorLine: {fileID: 0}
+  - upgradeId: blue_value_2
+    button: {fileID: 1970901363}
+    backgroundImage: {fileID: 1970901364}
+    titleText: {fileID: 1793116557}
+    levelText: {fileID: 1315447557}
+    costText: {fileID: 1333069244}
+    connectorLine: {fileID: 0}
+  - upgradeId: blue_mult_bonus
+    button: {fileID: 1952283511}
+    backgroundImage: {fileID: 1952283512}
+    titleText: {fileID: 609226652}
+    levelText: {fileID: 486773734}
+    costText: {fileID: 1238256569}
+    connectorLine: {fileID: 0}
+  lockedColor: {r: 0.5698112, g: 0.5698112, b: 0.5698112, a: 0.88235295}
+  unaffordableColor: {r: 1, g: 0.5641509, b: 0.5641509, a: 0.76862746}
+  affordableColor: {r: 0.54976016, g: 1, b: 0.53396225, a: 0.6745098}
+  maxedColor: {r: 0.95489115, g: 1, b: 0.5113207, a: 0.83137256}
   lineLockedColor: {r: 0.35, g: 0.35, b: 0.38, a: 0.6}
-  lineUnlockedColor: {r: 0.35, g: 0.85, b: 0.5, a: 1}
+  lineUnlockedColor: {r: 0.35, g: 0.85, b: 0.5, a: 0.61960787}
 --- !u!1 &1513827690
 GameObject:
   m_ObjectHideFlags: 0
@@ -13385,9 +13515,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -13596,7 +13726,7 @@ GameObject:
   - component: {fileID: 1534378510}
   - component: {fileID: 1534378509}
   m_Layer: 5
-  m_Name: green_speed_2 (3)
+  m_Name: green_mult_bonus
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13645,9 +13775,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -14861,7 +14991,7 @@ GameObject:
   - component: {fileID: 1661564973}
   - component: {fileID: 1661564972}
   m_Layer: 5
-  m_Name: green_speed_2 (1)
+  m_Name: green_value_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14910,9 +15040,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -15009,7 +15139,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 1, y: 42}
+  m_AnchoredPosition: {x: 1, y: 0}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1673534087
@@ -16264,7 +16394,7 @@ GameObject:
   - component: {fileID: 1952283512}
   - component: {fileID: 1952283511}
   m_Layer: 5
-  m_Name: blue_speed_2 (3)
+  m_Name: blue_mult_bonus
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16313,9 +16443,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
+    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -16661,7 +16791,7 @@ GameObject:
   - component: {fileID: 1970901364}
   - component: {fileID: 1970901363}
   m_Layer: 5
-  m_Name: blue_speed_2 (2)
+  m_Name: blue_value_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16710,9 +16840,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
+    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -17107,9 +17237,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
+    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
+    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -18050,7 +18180,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0.99998087, y: 198}
+  m_AnchoredPosition: {x: 0.99998087, y: 167}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &2145055084
@@ -18074,9 +18204,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
+    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1

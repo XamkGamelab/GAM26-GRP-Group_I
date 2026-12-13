@@ -64,6 +64,12 @@ public string requiredUnlockId = "";
                 GetComponentInParent<ColorStamper>().RaiseStampValue(level); 
             }
 
+        if (itemId == "power_generator")
+            {
+                GetComponentInParent<PowerGenerator>().RaiseGeneration(level);
+            }
+                
+
         TotalInvestedMoney += cost;
 
         AnalyticsManager.Instance?.TrackUpgradePurchased($"machine_{itemId}", level, cost, "money");

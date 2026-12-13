@@ -89,10 +89,46 @@ public class SellArea : MonoBehaviour, IPaletteReceiver
                 {
                     var upgrade = ProgressionManager.Instance.upgrades.Find(u => u.id == "red_mult_bonus");
                     SpcEffMultiplier += upgrade.effectPerLevel;
-                    print("adds red mult bonus");
                 }
                 reds = 0;
+            }
+            // if there are 2+ greens on a palette, adds a bonus to total palette sell value
+            if (ProgressionManager.Instance.IsUpgradePurchased("green_mult_bonus"))
+            {
 
+                float greens = 0;
+                for (int i = 0; i < SlotColors.Count; i++)
+                {
+                    switch (SlotColors[i])
+                    {
+                        case ColorType.RED: greens++; break;
+                    }
+                }
+                if (greens >= 2)
+                {
+                    var upgrade = ProgressionManager.Instance.upgrades.Find(u => u.id == "green_mult_bonus");
+                    SpcEffMultiplier += upgrade.effectPerLevel;
+                }
+                greens = 0;
+            }
+            // if there are 2+ greens on a palette, adds a bonus to total palette sell value
+            if (ProgressionManager.Instance.IsUpgradePurchased("blue_mult_bonus"))
+            {
+
+                float blues = 0;
+                for (int i = 0; i < SlotColors.Count; i++)
+                {
+                    switch (SlotColors[i])
+                    {
+                        case ColorType.RED: blues++; break;
+                    }
+                }
+                if (blues >= 2)
+                {
+                    var upgrade = ProgressionManager.Instance.upgrades.Find(u => u.id == "blue_mult_bonus");
+                    SpcEffMultiplier += upgrade.effectPerLevel;
+                }
+                blues = 0;
             }
 
         }

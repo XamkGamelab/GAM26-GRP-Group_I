@@ -109,6 +109,12 @@ MonoBehaviour:
   itemId: power_generator
   moneyCost: 50
   powerCost: 0
+  level: 0
+  maxLevel: 100
+  baseUpgradeCost: 10
+  upgradeCostGrowth: 1.15
+  speedBonusPerLevel: 0.05
+  requiredUnlockId: 
 --- !u!114 &5539741962499033251
 MonoBehaviour:
   m_ObjectHideFlags: 0
