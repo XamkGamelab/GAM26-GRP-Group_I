@@ -152,6 +152,8 @@ public class PaletteData
     public Color GetPreviewColor() => CheckMix().previewColor;
     public string GetResultLabel() => CheckMix().label;
     public float GetSellValue() => CheckMix().baseSellValue;
+
+   // public List<ColorType> getSlots = 
     
 }
 
