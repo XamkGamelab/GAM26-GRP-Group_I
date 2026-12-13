@@ -119,11 +119,11 @@ public List<UpgradeItem> upgrades = new List<UpgradeItem>
     new UpgradeItem { id = "green_speed_2", displayName = "Green Speed +10% II", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.GreenStampers, prerequisiteId = "green_speed_1", baseCost = 300f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
 
     // --- 2 value upgrade
-    new UpgradeItem { id = "green_value_1", displayName = "green value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.RedStampers, prerequisiteId = "green_speed_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
-    new UpgradeItem { id = "green_value_2", displayName = "green value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.RedStampers, prerequisiteId = "green_value_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
+    new UpgradeItem { id = "green_value_1", displayName = "green value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.GreenStampers, prerequisiteId = "green_speed_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
+    new UpgradeItem { id = "green_value_2", displayName = "green value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.GreenStampers, prerequisiteId = "green_value_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
 
     // --- 1 special effects
-    new UpgradeItem { id = "green_mult_bonus", displayName = "2+ red on palette +15% sell value", effectType = UpgradeEffectType.SkillNodeSpecial, target = SkillTarget.RedStampers, prerequisiteId = "green_speed_2", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
+    new UpgradeItem { id = "green_mult_bonus", displayName = "2+ green on palette +15% sell value", effectType = UpgradeEffectType.SkillNodeSpecial, target = SkillTarget.GreenStampers, prerequisiteId = "green_speed_2", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
 
 
     // --- BLUE STAMPER
@@ -136,14 +136,12 @@ public List<UpgradeItem> upgrades = new List<UpgradeItem>
     new UpgradeItem { id = "blue_speed_2", displayName = "Blue Speed +10% II", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.BlueStampers, prerequisiteId = "blue_speed_1", baseCost = 400f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
 
     // --- 2 value upgrade
-    new UpgradeItem { id = "blue_value_1", displayName = "blue value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.RedStampers, prerequisiteId = "blue_speed_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
-    new UpgradeItem { id = "blue_value_2", displayName = "blue value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.RedStampers, prerequisiteId = "blue_value_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
+    new UpgradeItem { id = "blue_value_1", displayName = "blue value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.BlueStampers, prerequisiteId = "blue_speed_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
+    new UpgradeItem { id = "blue_value_2", displayName = "blue value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.BlueStampers, prerequisiteId = "blue_value_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
     
     // --- 1 special effects
-     new UpgradeItem { id = "¨blue_mult_bonus", displayName = "2+ blue on palette +15% sell value", effectType = UpgradeEffectType.SkillNodeSpecial, target = SkillTarget.RedStampers, prerequisiteId = "blue_speed_2", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
-=======
-    new UpgradeItem { id = "blue_value_1", displayName = "blue value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.BlueStampers, prerequisiteId = "blue_speed_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
->>>>>>> Analytics-fixes
+     new UpgradeItem { id = "ï¿½blue_mult_bonus", displayName = "2+ blue on palette +15% sell value", effectType = UpgradeEffectType.SkillNodeSpecial, target = SkillTarget.BlueStampers, prerequisiteId = "blue_speed_2", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
+
 };
 
     [Header("Placeholder Milestones (Edit in Inspector)")]
