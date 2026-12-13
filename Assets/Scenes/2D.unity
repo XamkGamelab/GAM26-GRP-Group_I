@@ -9551,7 +9551,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: db3d8c3d53255574bb203a46953d2b23, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9559,7 +9559,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!1 &1131793647
@@ -14173,6 +14173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnalyticsManager
   experimentId: power_system_ab_v1
   flushIntervalSeconds: 5
+  limitEventCooldown: 3
 --- !u!1 &1569517123
 GameObject:
   m_ObjectHideFlags: 0
@@ -18109,6 +18110,7 @@ MonoBehaviour:
   unityGrid: {fileID: 2140830011}
   minCell: {x: -11, y: -5}
   maxCell: {x: 10, y: 5}
+  sellArea: {fileID: 0}
 --- !u!114 &2140830014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18124,7 +18126,9 @@ MonoBehaviour:
   gridManager: {fileID: 2140830013}
   mainCamera: {fileID: 1361849466}
   ghostPreview: {fileID: 1115781500}
+  previewTile: {fileID: 21300000, guid: db3d8c3d53255574bb203a46953d2b23, type: 3}
   selectedPrefab: {fileID: 0}
+  neutralColor: {r: 0.4, g: 0.4, b: 0.4, a: 0.4}
   validColor: {r: 0.2, g: 1, b: 0.2, a: 0.5}
   invalidColor: {r: 1, g: 0.2, b: 0.2, a: 0.5}
   sellArea: {fileID: 2140547449}

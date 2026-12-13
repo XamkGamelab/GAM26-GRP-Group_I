@@ -8,9 +8,11 @@ public class GridPlacementController : MonoBehaviour
     public FactoryGridManager gridManager;
     public Camera mainCamera;
     public SpriteRenderer ghostPreview;
+    public Sprite previewTile;
 
     [Header("Placement State")]
     public PlaceableItem selectedPrefab;
+    public Color neutralColor = new Color(0.4f, 0.4f, 0.4f, 0.4f);
     public Color validColor = new Color(0.2f, 1f, 0.2f, 0.5f);
     public Color invalidColor = new Color(1f, 0.2f, 0.2f, 0.5f);
 
@@ -327,7 +329,7 @@ public void ClearInspectedMachine()
     {
         if (ghostPreview == null) return;
 
-        if (selectedPrefab == null || _isPointerOverUI || !gridManager.IsInsideGrid(_hoveredCell))
+        if ( _isPointerOverUI || !gridManager.IsInsideGrid(_hoveredCell))
         {
             ghostPreview.enabled = false;
             return;
@@ -335,7 +337,10 @@ public void ClearInspectedMachine()
 
         ghostPreview.enabled = true;
         ghostPreview.transform.position = gridManager.CellToWorldCenter(_hoveredCell);
+        
 
+        if(selectedPrefab != null)
+        {        
         float angle = Mathf.Atan2(_currentDirection.y, _currentDirection.x) * Mathf.Rad2Deg;
         ghostPreview.transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
@@ -345,5 +350,14 @@ public void ClearInspectedMachine()
         bool canPlace = !overSellArea && gridManager.CanPlaceAt(_hoveredCell) && canAfford;
 
         ghostPreview.color = canPlace ? validColor : invalidColor;
+        }
+        else
+        {
+            ghostPreview.sprite = previewTile;
+            ghostPreview.color = neutralColor;
+
+        }
+        
+        
     }
 }
