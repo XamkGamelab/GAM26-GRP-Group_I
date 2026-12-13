@@ -24,7 +24,12 @@ public class ResourceManager : MonoBehaviour
     [SerializeField] private float refundRate = 0.1f;
     public float RefundRate => refundRate;
 
+    private float _powerConsumedInWindow;
+    private float _rateWindowTimer;
+
     // --- State ---
+
+
     public float Money { get; private set; }
 
     
@@ -57,13 +62,33 @@ public class ResourceManager : MonoBehaviour
     }
 
     private void Update()
-    {
-        if (Mode != PowerMode.DrainablePool) return;
-        if (CurrentPower >= MaxPower || PowerRegenPerSecond <= 0) return;
+{
+    if (Mode != PowerMode.DrainablePool) return;
 
+    if (CurrentPower < MaxPower && PowerRegenPerSecond > 0)
+    {
         CurrentPower = Mathf.Min(MaxPower, CurrentPower + PowerRegenPerSecond * Time.deltaTime);
         NotifyPowerChanged();
     }
+
+    // Group B: check if 1-second consumption rate exceeds production (regen) rate
+    _rateWindowTimer += Time.deltaTime;
+    if (_rateWindowTimer >= 1f)
+    {
+        float consumptionRate = _powerConsumedInWindow / _rateWindowTimer;
+        if (consumptionRate > PowerRegenPerSecond)
+        {
+            AnalyticsManager.Instance?.TrackEnergyLimitReached(
+                "consumption_exceeds_production",
+                consumptionRate,
+                PowerRegenPerSecond
+            );
+        }
+
+        _powerConsumedInWindow = 0f;
+        _rateWindowTimer = 0f;
+    }
+}
 
     // --- Rule 3: External Configuration (called by ABTestManager / SaveLoader / Upgrades) ---
 
@@ -148,29 +173,49 @@ public void RemovePowerRegen(float amount)
     }
 
 
-    public void SetUsedCapacity(float used)
+public void SetUsedCapacity(float used)
 {
     if (Mode != PowerMode.CapacityCeiling) return;
+
+    float previous = UsedPower;
     UsedPower = Mathf.Max(0f, used);
     NotifyPowerChanged();
+
+    if (MaxPower > 0f && UsedPower >= MaxPower && previous < MaxPower)
+    {
+        AnalyticsManager.Instance?.TrackEnergyLimitReached(
+            "factory_capacity_reached",
+            UsedPower,
+            MaxPower
+        );
+    }
 }
 
     /// <summary>
     /// Used by Group B (DrainablePool) when a machine or combiner runs an action.
     /// Always returns true in Group A.
     /// </summary>
-    public bool TryConsumePower(float amount)
-    {
-        if (Mode != PowerMode.DrainablePool || amount <= 0)
-            return true;
-
-        if (CurrentPower < amount)
-            return false;
-
-        CurrentPower -= amount;
-        NotifyPowerChanged();
+    public bool TryConsumePower(float amount, string actionSource = "machine_action")
+{
+    if (Mode != PowerMode.DrainablePool || amount <= 0)
         return true;
+
+    _powerConsumedInWindow += amount;
+
+    if (CurrentPower < amount)
+    {
+        AnalyticsManager.Instance?.TrackEnergyLimitReached(
+            $"power_pool_depleted:{actionSource}",
+            amount,
+            CurrentPower
+        );
+        return false;
     }
+
+    CurrentPower -= amount;
+    NotifyPowerChanged();
+    return true;
+}
 
     // --- Rule 2: Combined Atomic Placement Helpers ---
 
@@ -180,18 +225,28 @@ public void RemovePowerRegen(float amount)
     }
 
     public bool TryPurchasePlaceable(float moneyCost, float powerCost)
+{
+    if (!CanAffordMoney(moneyCost))
+        return false;
+
+    if (!CanPlaceWithPower(powerCost))
     {
-        if (!CanAffordPlaceable(moneyCost, powerCost))
-            return false;
-
-        if (moneyCost > 0)
-        {
-            Money -= moneyCost;
-            OnMoneyChanged?.Invoke(Money);
-        }
-
-        return true;
+        AnalyticsManager.Instance?.TrackEnergyLimitReached(
+            "factory_capacity_exceeded",
+            UsedPower + powerCost,
+            MaxPower
+        );
+        return false;
     }
+
+    if (moneyCost > 0)
+    {
+        Money -= moneyCost;
+        OnMoneyChanged?.Invoke(Money);
+    }
+
+    return true;
+}
 
    public float RefundPlaceable(float originalMoneyCost)
     {

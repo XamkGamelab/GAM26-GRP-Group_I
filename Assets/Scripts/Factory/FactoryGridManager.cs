@@ -11,6 +11,13 @@ public class FactoryGridManager : MonoBehaviour
     public Vector2Int minCell = new Vector2Int(0, 0);
     public Vector2Int maxCell = new Vector2Int(15, 9);
 
+    public SellArea sellArea;
+    private int _usableCellCount;
+
+    public int PlacedNodeCount => _placedItems.Count;
+    public int UsableCellCount => _usableCellCount;
+    public bool IsGridFull => _usableCellCount > 0 && _placedItems.Count >= _usableCellCount;
+
     private readonly Dictionary<Vector2Int, PlaceableItem> _placedItems = new Dictionary<Vector2Int, PlaceableItem>();
 
     private void Awake()
@@ -24,6 +31,30 @@ public class FactoryGridManager : MonoBehaviour
 
         if (unityGrid == null)
             unityGrid = GetComponent<Grid>();
+    }
+
+    private void Start()
+    {
+        if (sellArea == null)
+            sellArea = FindAnyObjectByType<SellArea>();
+
+        CalculateUsableCellCount();
+    }
+
+    public void CalculateUsableCellCount()
+    {
+        int count = 0;
+        for (int x = minCell.x; x <= maxCell.x; x++)
+        {
+            for (int y = minCell.y; y <= maxCell.y; y++)
+            {
+                Vector3 center = CellToWorldCenter(new Vector2Int(x, y));
+                if (sellArea != null && sellArea.ContainsWorldPoint(center))
+                    continue;
+                count++;
+            }
+        }
+        _usableCellCount = count;
     }
 
     public Vector2Int WorldToCell(Vector3 worldPos)
@@ -116,7 +147,10 @@ public class FactoryGridManager : MonoBehaviour
     {
         if (TryLiftFromCell(cell, out var item))
         {
-            ResourceManager.Instance?.RefundPlaceable(item.moneyCost);
+            ResourceManager.Instance?.RefundPlaceable(item.TotalInvestedMoney);
+        
+        float refunded = item.TotalInvestedMoney * ResourceManager.Instance.RefundRate;
+        AnalyticsManager.Instance?.QueueCurrencyEarned("machine_refund", refunded);
             if (item.itemId == "belt") 
             {
                 item.GetComponentInParent<ConveyorBelt>().DeleteItemsOnRemove();
