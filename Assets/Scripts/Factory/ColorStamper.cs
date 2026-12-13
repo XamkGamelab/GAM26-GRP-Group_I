@@ -139,6 +139,7 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
                 ? ProgressionManager.Instance.GetGlobalMultiplier(colorTarget)
                   * ProgressionManager.Instance.GetGlobalMultiplier(SkillTarget.AllStampers)
                 : 1f;
+            Debug.Log(globalMult);
 
             float effectiveStampDuration = stampDuration / (_placeable.LocalSpeedMultiplier * globalMult);
             _stampTimer += Time.deltaTime;
@@ -162,8 +163,11 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
 
                 // if (canOverwriteBlank)
                 //     data.slots.Remove(ColorType.BLANK);
+                float ColorSpecificValueBonus = ProgressionManager.Instance != null
+                ? ProgressionManager.Instance.GetColorSpecificValueMultiplier(colorTarget) 
+                : 1f;
 
-                _currentItem.TryAddColor(ToColorType(stampColor), stampBaseValue);
+                _currentItem.TryAddColor(ToColorType(stampColor), stampBaseValue * ColorSpecificValueBonus);
                 string resultColor = _currentItem.Data != null ? _currentItem.Data.GetResultLabel() : "Unknown";
                 AnalyticsManager.Instance?.TrackPaletteStamped(stampColor.ToString(), resultColor);
                 _hasStamped = true;

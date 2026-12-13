@@ -1,4 +1,7 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using static System.Reflection.Metadata.BlobBuilder;
 
 [RequireComponent(typeof(SpriteRenderer))]
 public class SellArea : MonoBehaviour, IPaletteReceiver
@@ -41,9 +44,68 @@ public class SellArea : MonoBehaviour, IPaletteReceiver
     {
         if (palette == null) return;
 
-        float basePayout = palette.Data != null ? palette.Data.GetSellValue() : 1f;
+        List<ColorType> SlotColors = palette.Data.slots;
+        List<float> Slotvalues = palette.Data.SlotValues;
+
+        Debug.Log(SlotColors.Count);
+        Debug.Log(Slotvalues[0]);
+
+        //special effect upgrades
+        float SpcEffMultiplier = 0f;
+        
+        if (ProgressionManager.Instance != null)
+        {
+            //first slot color gets a bonus
+            if (ProgressionManager.Instance.IsUpgradePurchased("palette_first_slot_bonus"))
+            {
+                if (Slotvalues.Count >= 2) 
+                { 
+                    var upgrade = ProgressionManager.Instance.upgrades.Find(u => u.id == "palette_first_slot_bonus");
+                    Slotvalues[1] = Slotvalues[1] * (1f + upgrade.effectPerLevel);
+                }
+            }
+            // if red is last added color adds a bonus to total palette sell value
+            if (ProgressionManager.Instance.IsUpgradePurchased("red_last_bonus"))
+            {
+                if (SlotColors.Last() == 0)
+                {
+                    var upgrade = ProgressionManager.Instance.upgrades.Find(u => u.id == "red_last_bonus");
+                    SpcEffMultiplier += upgrade.effectPerLevel;
+                }
+            }
+            // if there are 2+ reds on a palette, adds a bonus to total palette sell value
+            if (ProgressionManager.Instance.IsUpgradePurchased("red_mult_bonus"))
+            {
+
+                float reds = 0;
+                for (int i = 0; i < SlotColors.Count; i++)
+                {
+                    switch (SlotColors[i])
+                    {
+                        case ColorType.RED: reds++; break;
+                    }
+                }
+                if (reds >= 2)
+                {
+                    var upgrade = ProgressionManager.Instance.upgrades.Find(u => u.id == "red_mult_bonus");
+                    SpcEffMultiplier += upgrade.effectPerLevel;
+                    print("adds red mult bonus");
+                }
+                reds = 0;
+
+            }
+
+        }
+
+
+
+        //float basePayout = palette.Data != null ? palette.Data.SlotValues.Sum() : 1f;
+
+        float basePayout = Slotvalues != null ? Slotvalues.Sum() : 1f;
+
+
         float multiplier = ProgressionManager.Instance != null ? ProgressionManager.Instance.SellValueMultiplier : 1f;
-        float payout = basePayout * multiplier;
+        float payout = basePayout * (multiplier + SpcEffMultiplier);
         ResourceManager.Instance?.AddMoney(payout);
         string colorLabel = palette.Data != null ? palette.Data.GetResultLabel() : "Blank";
         AnalyticsManager.Instance?.TrackPaletteSold(colorLabel, payout);

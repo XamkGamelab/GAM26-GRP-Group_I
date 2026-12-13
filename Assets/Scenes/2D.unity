@@ -1448,31 +1448,31 @@ MonoBehaviour:
   - id: palette_value_1
     displayName: palette value x2 I
     target: 2
-    prerequisiteId: blue_speed_1
-    effectType: 3
+    prerequisiteId: unlock_red_stamper
+    effectType: 4
     baseCost: 400
     costGrowth: 1
-    effectPerLevel: 0.1
+    effectPerLevel: 1
     maxLevel: 1
     level: 0
   - id: palette_value_2
     displayName: palette value x3 II
     target: 2
-    prerequisiteId: blue_speed_1
-    effectType: 3
+    prerequisiteId: palette_value_1
+    effectType: 4
     baseCost: 400
     costGrowth: 1
-    effectPerLevel: 0.1
+    effectPerLevel: 2
     maxLevel: 1
     level: 0
   - id: palette_first_slot_bonus
-    displayName: Blue Speed +10% II
+    displayName: First color on palette +20% value
     target: 2
-    prerequisiteId: blue_speed_1
+    prerequisiteId: gen_speed_2
     effectType: 3
     baseCost: 400
     costGrowth: 1
-    effectPerLevel: 0.1
+    effectPerLevel: 0.2
     maxLevel: 1
     level: 0
   - id: unlock_red_stamper
@@ -1492,7 +1492,7 @@ MonoBehaviour:
     effectType: 3
     baseCost: 100
     costGrowth: 1
-    effectPerLevel: 0.1
+    effectPerLevel: 0.25
     maxLevel: 1
     level: 0
   - id: red_speed_2
@@ -1502,14 +1502,14 @@ MonoBehaviour:
     effectType: 3
     baseCost: 200
     costGrowth: 1
-    effectPerLevel: 0.1
+    effectPerLevel: 0.25
     maxLevel: 1
     level: 0
   - id: red_value_1
     displayName: Red value +20% II
     target: 3
     prerequisiteId: red_speed_1
-    effectType: 3
+    effectType: 4
     baseCost: 200
     costGrowth: 1
     effectPerLevel: 0.2
@@ -1552,7 +1552,7 @@ MonoBehaviour:
     effectType: 3
     baseCost: 150
     costGrowth: 1
-    effectPerLevel: 0.1
+    effectPerLevel: 0.25
     maxLevel: 1
     level: 0
   - id: green_speed_2
@@ -1562,7 +1562,7 @@ MonoBehaviour:
     effectType: 3
     baseCost: 300
     costGrowth: 1
-    effectPerLevel: 0.1
+    effectPerLevel: 0.25
     maxLevel: 1
     level: 0
   - id: unlock_blue_stamper
@@ -1582,7 +1582,7 @@ MonoBehaviour:
     effectType: 3
     baseCost: 225
     costGrowth: 1
-    effectPerLevel: 0.1
+    effectPerLevel: 0.25
     maxLevel: 1
     level: 0
   - id: blue_speed_2
@@ -1592,7 +1592,7 @@ MonoBehaviour:
     effectType: 3
     baseCost: 400
     costGrowth: 1
-    effectPerLevel: 0.1
+    effectPerLevel: 0.25
     maxLevel: 1
     level: 0
   milestones:
@@ -9019,7 +9019,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 514.99005, y: 742}
+  m_AnchoredPosition: {x: 515.99005, y: 591}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1056719829
@@ -9804,7 +9804,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 780, y: 742.37}
+  m_AnchoredPosition: {x: 781, y: 591.37}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1219661885
@@ -11082,7 +11082,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 247.99998, y: 742}
+  m_AnchoredPosition: {x: 249, y: 591}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1333160594
@@ -16289,7 +16289,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 662, y: 581.58}
+  m_AnchoredPosition: {x: 663, y: 430.58002}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1952283511
@@ -16686,7 +16686,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 397.67993, y: 581.58}
+  m_AnchoredPosition: {x: 398.6799, y: 430.58002}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1970901363

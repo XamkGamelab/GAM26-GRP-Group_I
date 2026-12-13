@@ -43,7 +43,11 @@ public class PaletteGenerator : MonoBehaviour
         
     }
 
-    
+    //public void AddPaletteBaseValue(float value)
+    //{
+    //    if (value <= 0) return;
+    //    EmptyPaletteValue = EmptyPaletteValue * value;
+    //}
     public void GeneratePalette()
     {
         if (palettePrefab == null)
@@ -60,9 +64,12 @@ public class PaletteGenerator : MonoBehaviour
         if (ResourceManager.Instance != null && !ResourceManager.Instance.TryConsumePower(actionPowerCost))
             return;
         
-        
+        float skillTreeValBonus = ProgressionManager.Instance != null
+        ? ProgressionManager.Instance.GetColorSpecificValueMultiplier(SkillTarget.PaletteGenerators)
+        : 1f;
+
         PaletteItem item = Instantiate(palettePrefab, spawnPos, Quaternion.identity);
-        item.Initialize(new PaletteData(EmptyPaletteValue), EmptyPaletteValue);
+        item.Initialize(new PaletteData(EmptyPaletteValue * skillTreeValBonus), EmptyPaletteValue * skillTreeValBonus);
         receiver.AcceptPalette(item);
     }
    private bool TryResolveOutput(out IPaletteReceiver receiver, out Vector3 spawnPos)
