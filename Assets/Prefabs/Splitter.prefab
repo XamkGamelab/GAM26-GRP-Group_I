@@ -129,4 +129,4 @@ MonoBehaviour:
   baseUpgradeCost: 5
   upgradeCostGrowth: 1.15
   speedBonusPerLevel: 0.25
-  requiredUnlockId: 
+  requiredUnlockId: unlock_splitter

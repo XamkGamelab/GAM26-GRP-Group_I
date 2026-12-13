@@ -1081,9 +1081,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a9a24a3484b7143aa044e3427df1c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSessionManager
-  groupAStartingMoney: 2000
+  groupAStartingMoney: 100
   groupAStartingMaxPower: 100
-  groupBStartingMoney: 1000
+  groupBStartingMoney: 100
   groupBStartingMaxPower: 100
   groupBStartingRegen: 8
 --- !u!4 &120789741
@@ -1410,7 +1410,7 @@ MonoBehaviour:
     target: 1
     prerequisiteId: unlock_red_stamper
     effectType: 3
-    baseCost: 300
+    baseCost: 500
     costGrowth: 1
     effectPerLevel: 0.1
     maxLevel: 1
@@ -1420,7 +1420,7 @@ MonoBehaviour:
     target: 1
     prerequisiteId: unlock_green_stamper
     effectType: 3
-    baseCost: 1000
+    baseCost: 3000
     costGrowth: 1
     effectPerLevel: 0.1
     maxLevel: 1
@@ -1468,9 +1468,9 @@ MonoBehaviour:
   - id: palette_first_slot_bonus
     displayName: First color on palette +20% value
     target: 2
-    prerequisiteId: gen_speed_2
+    prerequisiteId: palette_value_2
     effectType: 5
-    baseCost: 400
+    baseCost: 300
     costGrowth: 1
     effectPerLevel: 0.2
     maxLevel: 1
@@ -1480,7 +1480,7 @@ MonoBehaviour:
     target: 0
     prerequisiteId: 
     effectType: 6
-    baseCost: 75
+    baseCost: 50
     costGrowth: 1
     effectPerLevel: 0
     maxLevel: 1
@@ -1541,6 +1541,16 @@ MonoBehaviour:
     prerequisiteId: belt_speed_1
     effectType: 6
     baseCost: 500
+    costGrowth: 1
+    effectPerLevel: 0
+    maxLevel: 1
+    level: 0
+  - id: unlock_splitter
+    displayName: Unlock Conveyor Belt Splitter
+    target: 0
+    prerequisiteId: unlock_green_stamper
+    effectType: 6
+    baseCost: 1500
     costGrowth: 1
     effectPerLevel: 0
     maxLevel: 1
@@ -3129,8 +3139,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -77.28259, y: -199.72394}
-  m_SizeDelta: {x: 1340.609, y: 79.447}
+  m_AnchoredPosition: {x: 212.02, y: -80}
+  m_SizeDelta: {x: 1340.609, y: 79.4469}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &375527313
 MonoBehaviour:
@@ -3179,8 +3189,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3218,7 +3228,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 508.46826, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -3270,7 +3280,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 250.00009, y: 254}
+  m_AnchoredPosition: {x: 259, y: 14}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &381429432
@@ -3294,9 +3304,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
-    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -4701,7 +4711,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 399.68002, y: 98}
+  m_AnchoredPosition: {x: 408.67996, y: 164.99997}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &616628863
@@ -4725,9 +4735,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
-    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -5225,7 +5235,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -516, y: 167}
+  m_AnchoredPosition: {x: -516.99994, y: 11}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &702063687
@@ -5249,9 +5259,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -5348,7 +5358,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -782.99994, y: 167}
+  m_AnchoredPosition: {x: -787.9999, y: 14}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &708009910
@@ -5372,9 +5382,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -5688,7 +5698,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -671.9999, y: 11}
+  m_AnchoredPosition: {x: -664.9999, y: 167}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &738319624
@@ -5712,9 +5722,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -5948,7 +5958,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -512, y: 618}
+  m_AnchoredPosition: {x: -516.99994, y: 323.00003}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &776477702
@@ -5972,9 +5982,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -6482,7 +6492,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 664.00006, y: 98}
+  m_AnchoredPosition: {x: 673, y: 165}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &800665386
@@ -6506,9 +6516,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
-    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -6928,7 +6938,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -407, y: 11}
+  m_AnchoredPosition: {x: -400, y: 164.99997}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &870997830
@@ -6952,9 +6962,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -7599,7 +7609,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 516.99005, y: 254}
+  m_AnchoredPosition: {x: 525.99, y: 14}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &937010830
@@ -7623,9 +7633,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
-    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -8212,7 +8222,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0.99992174, y: 516.33997}
+  m_AnchoredPosition: {x: 1, y: 321}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &961295173
@@ -8236,9 +8246,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -8680,9 +8690,9 @@ RectTransform:
   - {fileID: 2103849286}
   m_Father: {fileID: 1374376621}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 80, y: -80}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -80.00012, y: -80}
   m_SizeDelta: {x: 160, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1013085496
@@ -9079,7 +9089,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 515.99005, y: 591}
+  m_AnchoredPosition: {x: 527.9901, y: 625}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1056719829
@@ -9103,9 +9113,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
-    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -9375,7 +9385,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 782.00006, y: 254}
+  m_AnchoredPosition: {x: 791, y: 14}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1106861153
@@ -9399,9 +9409,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
-    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -9864,7 +9874,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 781, y: 591.37}
+  m_AnchoredPosition: {x: 793.00006, y: 625.37}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1219661885
@@ -9888,9 +9898,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
-    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -11142,7 +11152,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 249, y: 591}
+  m_AnchoredPosition: {x: 261, y: 625}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1333160594
@@ -11166,9 +11176,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
-    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -11265,7 +11275,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -403.00003, y: 453.66003}
+  m_AnchoredPosition: {x: -400, y: 478}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1345743999
@@ -11289,9 +11299,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -12241,8 +12251,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -289.30698, y: -80}
-  m_SizeDelta: {x: 916.564, y: 50}
+  m_AnchoredPosition: {x: -0.000061035, y: -25}
+  m_SizeDelta: {x: 916.56396, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1410297822
 MonoBehaviour:
@@ -12330,7 +12340,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 78.13071, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -12656,7 +12666,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -250.00003, y: 167}
+  m_AnchoredPosition: {x: -254.99998, y: 11}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1427323367
@@ -12680,9 +12690,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -12916,7 +12926,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0.99994475, y: 679}
+  m_AnchoredPosition: {x: 1, y: 787}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1442466139
@@ -12941,7 +12951,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -13324,6 +13334,13 @@ MonoBehaviour:
     levelText: {fileID: 486773734}
     costText: {fileID: 1238256569}
     connectorLine: {fileID: 0}
+  - upgradeId: unlock_splitter
+    button: {fileID: 1673534087}
+    backgroundImage: {fileID: 1673534088}
+    titleText: {fileID: 2013924944}
+    levelText: {fileID: 1145858740}
+    costText: {fileID: 866975229}
+    connectorLine: {fileID: 0}
   lockedColor: {r: 0.5698112, g: 0.5698112, b: 0.5698112, a: 0.88235295}
   unaffordableColor: {r: 1, g: 0.5641509, b: 0.5641509, a: 0.76862746}
   affordableColor: {r: 0.54976016, g: 1, b: 0.53396225, a: 0.6745098}
@@ -13368,7 +13385,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0.9998912, y: 352}
+  m_AnchoredPosition: {x: 0.99998, y: 167}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1513827692
@@ -13392,9 +13409,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -13491,7 +13508,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -247, y: 618}
+  m_AnchoredPosition: {x: -255, y: 323}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1516508392
@@ -13515,9 +13532,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -13751,7 +13768,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -782.99994, y: 618}
+  m_AnchoredPosition: {x: -787.9999, y: 323.00003}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1534378509
@@ -13775,9 +13792,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -15016,7 +15033,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -667.99994, y: 453.66003}
+  m_AnchoredPosition: {x: -664.9999, y: 478}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1661564972
@@ -15040,9 +15057,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44933423, g: 0.8415094, b: 0.44933426, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 1, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.21520104, g: 0.735849, b: 0.21520106, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -15114,7 +15131,7 @@ GameObject:
   - component: {fileID: 1673534088}
   - component: {fileID: 1673534087}
   m_Layer: 5
-  m_Name: unlock_upgrades
+  m_Name: unlock_splitter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15139,7 +15156,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 1, y: 0}
+  m_AnchoredPosition: {x: 0.000022888, y: 478}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1673534087
@@ -15164,7 +15181,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -16102,10 +16119,10 @@ RectTransform:
   - {fileID: 1952283510}
   m_Father: {fileID: 1374376621}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -497.5}
+  m_SizeDelta: {x: 1920, y: 995}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1912173932
 GameObject:
@@ -16419,7 +16436,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 663, y: 430.58002}
+  m_AnchoredPosition: {x: 675.00006, y: 464.58005}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1952283511
@@ -16443,9 +16460,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
-    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -16816,7 +16833,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 398.6799, y: 430.58002}
+  m_AnchoredPosition: {x: 410.67996, y: 464.58005}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1970901363
@@ -16840,9 +16857,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
-    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -17213,7 +17230,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0.99995226, y: 839}
+  m_AnchoredPosition: {x: 1, y: 633}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &2029922541
@@ -17237,9 +17254,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44571733, g: 0.44571728, b: 0.87169814, a: 1}
-    m_HighlightedColor: {r: 0.50980395, g: 0.50980395, b: 1, a: 1}
-    m_PressedColor: {r: 0.34749022, g: 0.34749016, b: 0.85660374, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -18180,7 +18197,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0.99998087, y: 167}
+  m_AnchoredPosition: {x: 0.99998087, y: 11}
   m_SizeDelta: {x: 240, y: 140}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &2145055084
@@ -18204,9 +18221,9 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.87169814, g: 0.44571728, b: 0.44571728, a: 1}
-    m_HighlightedColor: {r: 1, g: 0.50980395, b: 0.50980395, a: 1}
-    m_PressedColor: {r: 0.83396226, g: 0.3383054, b: 0.3383054, a: 1}
+    m_NormalColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
+    m_HighlightedColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
+    m_PressedColor: {r: 0.8196079, g: 0.8196079, b: 0.8196079, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1

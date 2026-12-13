@@ -75,6 +75,9 @@ public List<UpgradeItem> upgrades = new List<UpgradeItem>
     new UpgradeItem { id = "belt_speed_1", displayName = "Belt Speed +10%", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.AllConveyors, prerequisiteId = "unlock_red_stamper", baseCost = 50f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
     new UpgradeItem { id = "belt_speed_2", displayName = "Belt Speed +10% II", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.AllConveyors, prerequisiteId = "unlock_green_stamper", baseCost = 120f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
 
+    // --- Unlock Conveyor belt splitter
+    new UpgradeItem { id = "unlock_splitter", displayName = "Unlock Conveyor Belt Splitter", effectType = UpgradeEffectType.UnlockMachine, target = SkillTarget.None, prerequisiteId = "", baseCost = 75f, costGrowth = 1f, effectPerLevel = 0f, maxLevel = 1 },
+
     // --- PALETTES
 
     // --- Palette Generators (2 speed nodes) ---
