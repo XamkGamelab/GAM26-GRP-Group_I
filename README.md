@@ -1,8 +1,6 @@
 ﻿# Color Factory - Implementation Documentation
 This project is an implementation of an incremental colour combining factory game.   It was made for Game Analytics & Monetization course and the assignment was to mainly design an incremental game, its economy, the telemetry of the game and then try to implement them. 
 
-
-
 ## Core Gameplay Loop & Economy
 ### Gameplay Loop
 Players build a 2D colour palette factory on a 23x11 tile grid using the mouse and R key.
