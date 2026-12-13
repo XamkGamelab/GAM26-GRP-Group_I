@@ -73,10 +73,10 @@ public List<UpgradeItem> upgrades = new List<UpgradeItem>
 {
     // --- Conveyors (2 speed nodes) ---
     new UpgradeItem { id = "belt_speed_1", displayName = "Belt Speed +10%", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.AllConveyors, prerequisiteId = "unlock_red_stamper", baseCost = 50f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
-    new UpgradeItem { id = "belt_speed_2", displayName = "Belt Speed +10% II", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.AllConveyors, prerequisiteId = "unlock_green_stamper", baseCost = 120f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
+    new UpgradeItem { id = "belt_speed_2", displayName = "Belt Speed +10% II", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.AllConveyors, prerequisiteId = "unlock_blue_stamper", baseCost = 120f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
 
     // --- Unlock Conveyor belt splitter
-    new UpgradeItem { id = "unlock_splitter", displayName = "Unlock Conveyor Belt Splitter", effectType = UpgradeEffectType.UnlockMachine, target = SkillTarget.None, prerequisiteId = "", baseCost = 75f, costGrowth = 1f, effectPerLevel = 0f, maxLevel = 1 },
+    new UpgradeItem { id = "unlock_splitter", displayName = "Unlock Conveyor Belt Splitter", effectType = UpgradeEffectType.UnlockMachine, target = SkillTarget.None, prerequisiteId = "unlock_green_stamper", baseCost = 75f, costGrowth = 1f, effectPerLevel = 0f, maxLevel = 1 },
 
     // --- PALETTES
 
@@ -129,7 +129,7 @@ public List<UpgradeItem> upgrades = new List<UpgradeItem>
     // --- BLUE STAMPER
 
     // --- Unlock
-    new UpgradeItem { id = "unlock_blue_stamper", displayName = "Unlock Blue Stamper", effectType = UpgradeEffectType.UnlockMachine, target = SkillTarget.None, prerequisiteId = "", baseCost = 175f, costGrowth = 1f, effectPerLevel = 0f, maxLevel = 1 },
+    new UpgradeItem { id = "unlock_blue_stamper", displayName = "Unlock Blue Stamper", effectType = UpgradeEffectType.UnlockMachine, target = SkillTarget.None, prerequisiteId = "unlock_splitter", baseCost = 175f, costGrowth = 1f, effectPerLevel = 0f, maxLevel = 1 },
 
     // --- 2 speed nodes
     new UpgradeItem { id = "blue_speed_1", displayName = "Blue Speed +10%", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.BlueStampers, prerequisiteId = "unlock_blue_stamper", baseCost = 225f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
@@ -237,23 +237,6 @@ public List<UpgradeItem> upgrades = new List<UpgradeItem>
             case UpgradeEffectType.PowerRegenBonus:
                 ResourceManager.Instance?.AddPowerRegen(upgrade.effectPerLevel);
                 break;
-            //case UpgradeEffectType.SkillNode:
-
-            //    switch (upgrade.target)
-            //    {
-            //        case SkillTarget.RedStampers:
-            //            break;
-            //        case SkillTarget.GreenStampers:
-            //            break;
-            //        case SkillTarget.BlueStampers:
-            //            break;
-            //        case SkillTarget.PaletteGenerators:
-            //            PaletteGenerator.AddPaletteBaseValue(upgrade.effectPerLevel);
-            //            break;
-            //    }
-
-
-           // case UpgradeEffectType
         }
     }
 
