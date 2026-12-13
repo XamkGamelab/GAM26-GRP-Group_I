@@ -44,7 +44,9 @@ In `GameSessionManager.Start()` (after `ResourceManager.Awake()`), `ApplyGroupCo
 | **Machine Operation** | `TryConsumePower()` always returns `true` (no per-action drain) | `PaletteGenerator` (`20` power) and `ColorStamper` (`20` power) call `TryConsumePower()`; actions stall when `CurrentPower < cost` |
 | **HUD Display (`ResourceHUD`)** | `Power: {UsedPower} / {MaxPower}` | `Power: {CurrentPower} / {MaxPower}` |
 | **Energy Limit Trigger** | Logs `energy_limit_reached` when `UsedPower` hits `MaxPower` or placement is blocked by capacity | Logs `energy_limit_reached` when a machine stalls on an empty pool or 1-second consumption exceeds `PowerRegenPerSecond` |
+
 ## Funnel implementation
+The funnels are baked into normal gameplay, as each funnel step and requirement is inherently part of unlocking game mechanics, such as colour stampers and using them.
 
 ## Analytics
 All telemetry is managed by `AnalyticsManager.cs`.
