@@ -59,9 +59,13 @@ Every event inherits from `[Serializable] AnalyticsEvent`, which supplies six co
 * `experiment_group` (`"A"` or `"B"`)
 
 Unity's `JsonUtility.ToJson(evt)` serializes each event into a single flat JSON line. 
+
+Mandatory Events and Custom events then add their own data, which they require.
 ## Deviations from design
-
+Scrapped prestige and prisms.
 ## Testing, resetting and experimenting
+Can use A/B Testing window on top-left corner to reset player data and reassign group. To verify same group stays, stop and start Play mode again.
 
+It's also possible to print analytics to JSONL into the console, though the window directly under the A/B testing window.
 
 
