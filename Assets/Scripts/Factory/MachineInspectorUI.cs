@@ -139,7 +139,7 @@ public class MachineInspectorUI : MonoBehaviour
         if (machine.TryGetComponent(out ColorStamper stamper))
             return $"Stamp Time: {(stamper.stampDuration / localMult):F2}s ({localMult:F2}x)";
 
-        return $"Efficiency: {localMult:F2}x";
+        return $"Generation speed: {localMult:F2}x";
     }
 
     private void UnsubscribeCurrentMachine()

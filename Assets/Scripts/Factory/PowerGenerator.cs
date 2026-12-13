@@ -6,70 +6,50 @@ public class PowerGenerator : MonoBehaviour
     public float capacityBonus = 100; // Group A: raises MaxPower; Group B: raises MaxPower pool
     public float regenBonus = 8;      // Group B: adds PowerRegenPerSecond
 
-    private float capacityRaisedByLV = 50;
-    private float RegenRaisedByLV = 8;
-
     private PlaceableItem _placeable;
     private bool _isContributing;
 
     private void Awake()
     {
         _placeable = GetComponent<PlaceableItem>();
+
     }
 
 
     public void RaiseGeneration(float level)
     {
-        if (level <= 9)
+        if (level <= 100)
         {
-            capacityBonus = (level + capacityRaisedByLV) * 1;
-            regenBonus = (level + RegenRaisedByLV) * 1;
+            HandleRemoved();
+            capacityBonus = (level + capacityBonus) * 1.01f;
+            regenBonus = (regenBonus) * (1f + _placeable.speedBonusPerLevel);
+            HandlePlaced(new Vector2Int(0,0) , new Vector2Int(0, 0));
+            _placeable.speedBonusPerLevel = _placeable.speedBonusPerLevel * (1f + _placeable.speedBonusPerLevel);
         }
-        else if (level <= 19)
-        {
-            capacityBonus = (level + capacityRaisedByLV) * 1.1f;
-            regenBonus = (level + RegenRaisedByLV) * 1.1f;
-        }
-        else if (level <= 29)
-        {
-            capacityBonus = (level + capacityRaisedByLV) * 1.3f;
-            regenBonus = (level + RegenRaisedByLV) * 1.3f;
-        }
-        else if (level <= 39)
-        {
-            capacityBonus = (level + capacityRaisedByLV) * 1.6f;
-            regenBonus = (level + RegenRaisedByLV) * 1.6f;
-        }
-        else if (level <= 49)
-        {
-            capacityBonus = (level + capacityRaisedByLV) * 2f;
-            regenBonus = (level + RegenRaisedByLV) * 2f;
-        }
-        else if (level <= 59)
-        {
-            capacityBonus = (level + capacityRaisedByLV) * 2.5f;
-            regenBonus = (level + RegenRaisedByLV) * 2.5f;
-        }
-        else if (level <= 69)
-        {
-            capacityBonus = (level + capacityRaisedByLV) * 3.1f;
-            regenBonus = (level + RegenRaisedByLV) * 3.1f;
-        }
-        else if (level <= 79)
-        {
-            capacityBonus = (level + capacityRaisedByLV) * 3.8f;
-            regenBonus = (level + RegenRaisedByLV) * 3.8f;
-        }
-        else if (level <= 89)
-        {
-            capacityBonus = (level + capacityRaisedByLV) * 4.6f;
-            regenBonus = (level + RegenRaisedByLV) * 4.6f;
-        }
-        else if (level <= 100)
-        {
-            capacityBonus = (level + capacityRaisedByLV) * 5.5f;
-            regenBonus = (level + RegenRaisedByLV) * 5.5f;
-        }
+        //else if (level <= 49)
+        //{
+        //    HandleRemoved();
+        //    capacityBonus = (level + capacityBonus) * 1.02f;
+        //    regenBonus = (level + regenBonus) * 1.02f;
+        //    HandlePlaced(new Vector2Int(0, 0), new Vector2Int(0, 0));
+        //    _placeable.speedBonusPerLevel = _placeable.speedBonusPerLevel * (1 + _placeable.speedBonusPerLevel);
+        //}
+        //else if (level <= 74)
+        //{
+        //    HandleRemoved();
+        //    capacityBonus = (level + capacityBonus) * 1.03f;
+        //    regenBonus = (level + regenBonus) * 1.03f;
+        //    HandlePlaced(new Vector2Int(0, 0), new Vector2Int(0, 0));
+        //    _placeable.speedBonusPerLevel = _placeable.speedBonusPerLevel * (1 + _placeable.speedBonusPerLevel);
+        //}
+        //else if (level <= 100)
+        //{
+        //    HandleRemoved();
+        //    capacityBonus = (level + capacityBonus) * 1.04f;
+        //    regenBonus = (level + regenBonus) * 0.04f;
+        //    HandlePlaced(new Vector2Int(0, 0), new Vector2Int(0, 0));
+        //    _placeable.speedBonusPerLevel = _placeable.speedBonusPerLevel * (1 + _placeable.speedBonusPerLevel);
+        //}
     }
 
 
