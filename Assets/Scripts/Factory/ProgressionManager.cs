@@ -85,7 +85,7 @@ public List<UpgradeItem> upgrades = new List<UpgradeItem>
     new UpgradeItem { id = "palette_value_2", displayName = "palette value x3", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.PaletteGenerators, prerequisiteId = "", baseCost = 60f, costGrowth = 1f, effectPerLevel = 3f, maxLevel = 1 },
 
     // --- first slot bonus
-    new UpgradeItem { id = "palette_first_slot_bonus", displayName = "first color added +20% sell value", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.AllStampers, prerequisiteId = "", baseCost = 60f, costGrowth = 1f, effectPerLevel = 2f, maxLevel = 1 },
+    new UpgradeItem { id = "palette_first_slot_bonus", displayName = "first color added +20% sell value", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.AllStampers, prerequisiteId = "", baseCost = 60f, costGrowth = 1f, effectPerLevel = 2f, maxLevel = 1 },
 
 
 
@@ -94,21 +94,21 @@ public List<UpgradeItem> upgrades = new List<UpgradeItem>
     new UpgradeItem { id = "red_speed_1", displayName = "Red Speed +10%", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.RedStampers, prerequisiteId = "unlock_red_stamper", baseCost = 100f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
     new UpgradeItem { id = "red_speed_2", displayName = "Red Speed +10% II", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.RedStampers, prerequisiteId = "red_speed_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
     new UpgradeItem { id = "red_value_1", displayName = "Red value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.RedStampers, prerequisiteId = "red_speed_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
-    new UpgradeItem { id = "red_last_bonus", displayName = "last color added red +20% sell value", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.RedStampers, prerequisiteId = "red_value_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
-    new UpgradeItem { id = "red_mult_bonus", displayName = "2+ red on palette +15% sell value", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.RedStampers, prerequisiteId = "red_speed_2", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
+    new UpgradeItem { id = "red_last_bonus", displayName = "last color added red +20% sell value", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.RedStampers, prerequisiteId = "red_value_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
+    new UpgradeItem { id = "red_mult_bonus", displayName = "2+ red on palette +15% sell value", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.RedStampers, prerequisiteId = "red_speed_2", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
 
 
     // --- Green Stamper (Unlock + 2 speed nodes) ---
     new UpgradeItem { id = "unlock_green_stamper", displayName = "Unlock Green Stamper", effectType = UpgradeEffectType.UnlockMachine, target = SkillTarget.None, prerequisiteId = "", baseCost = 125f, costGrowth = 1f, effectPerLevel = 0f, maxLevel = 1 },
     new UpgradeItem { id = "green_speed_1", displayName = "Green Speed +10%", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.GreenStampers, prerequisiteId = "unlock_green_stamper", baseCost = 150f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
     new UpgradeItem { id = "green_speed_2", displayName = "Green Speed +10% II", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.GreenStampers, prerequisiteId = "green_speed_1", baseCost = 300f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
-    new UpgradeItem { id = "green_value_1", displayName = "green value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.RedStampers, prerequisiteId = "red_speed_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
+    new UpgradeItem { id = "green_value_1", displayName = "green value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.GreenStampers, prerequisiteId = "green_speed_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
 
     // --- Blue Stamper (Unlock + 2 speed nodes) ---
     new UpgradeItem { id = "unlock_blue_stamper", displayName = "Unlock Blue Stamper", effectType = UpgradeEffectType.UnlockMachine, target = SkillTarget.None, prerequisiteId = "", baseCost = 175f, costGrowth = 1f, effectPerLevel = 0f, maxLevel = 1 },
     new UpgradeItem { id = "blue_speed_1", displayName = "Blue Speed +10%", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.BlueStampers, prerequisiteId = "unlock_blue_stamper", baseCost = 225f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
     new UpgradeItem { id = "blue_speed_2", displayName = "Blue Speed +10% II", effectType = UpgradeEffectType.SkillNode, target = SkillTarget.BlueStampers, prerequisiteId = "blue_speed_1", baseCost = 400f, costGrowth = 1f, effectPerLevel = 0.10f, maxLevel = 1 },
-    new UpgradeItem { id = "blue_value_1", displayName = "blue value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.RedStampers, prerequisiteId = "red_speed_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
+    new UpgradeItem { id = "blue_value_1", displayName = "blue value +20%", effectType = UpgradeEffectType.SkillNodeValue, target = SkillTarget.BlueStampers, prerequisiteId = "blue_speed_1", baseCost = 200f, costGrowth = 1f, effectPerLevel = 0.20f, maxLevel = 1 },
 };
 
     [Header("Placeholder Milestones (Edit in Inspector)")]

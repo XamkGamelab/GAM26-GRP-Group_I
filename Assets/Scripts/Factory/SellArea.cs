@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static System.Reflection.Metadata.BlobBuilder;
+
 
 [RequireComponent(typeof(SpriteRenderer))]
 public class SellArea : MonoBehaviour, IPaletteReceiver
@@ -67,7 +67,7 @@ public class SellArea : MonoBehaviour, IPaletteReceiver
             // if red is last added color adds a bonus to total palette sell value
             if (ProgressionManager.Instance.IsUpgradePurchased("red_last_bonus"))
             {
-                if (SlotColors.Last() == 0)
+                if (SlotColors.Last() == 0 && SlotColors.Count > 0)
                 {
                     var upgrade = ProgressionManager.Instance.upgrades.Find(u => u.id == "red_last_bonus");
                     SpcEffMultiplier += upgrade.effectPerLevel;
@@ -106,10 +106,16 @@ public class SellArea : MonoBehaviour, IPaletteReceiver
 
         float multiplier = ProgressionManager.Instance != null ? ProgressionManager.Instance.SellValueMultiplier : 1f;
         float payout = basePayout * (multiplier + SpcEffMultiplier);
-        ResourceManager.Instance?.AddMoney(payout);
+        ResourceManager.Instance?.AddMoney(payout);        
         string colorLabel = palette.Data != null ? palette.Data.GetResultLabel() : "Blank";
-        AnalyticsManager.Instance?.TrackPaletteSold(colorLabel, payout);
+        ProgressionManager.Instance?.RecordPaletteSold(colorLabel);
+       
         AnalyticsManager.Instance?.QueueCurrencyEarned("palette_sale", payout);
+        // Only log color_mixed if at least one colour was added to the palette
+        if (palette.Data != null && palette.Data.slots != null && palette.Data.slots.Count > 0)
+        {
+            AnalyticsManager.Instance?.TrackColorMixed(colorLabel, palette.Data.slots.Count, payout);
+        }
 
         Debug.Log($"Sold {palette.Data?.GetResultLabel()} palette for +{payout} with {palette.Data?.GetUniqueColorCount()} unique colors.");
         Destroy(palette.gameObject);

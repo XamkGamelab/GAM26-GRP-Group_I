@@ -168,8 +168,8 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
                 : 1f;
 
                 _currentItem.TryAddColor(ToColorType(stampColor), stampBaseValue * ColorSpecificValueBonus);
-                string resultColor = _currentItem.Data != null ? _currentItem.Data.GetResultLabel() : "Unknown";
-                AnalyticsManager.Instance?.TrackPaletteStamped(stampColor.ToString(), resultColor);
+                
+               
                 _hasStamped = true;
             }
         }

@@ -11,7 +11,7 @@ public class PaletteGenerator : MonoBehaviour
     private PlaceableItem _placeable;
     public float EmptyPaletteValue = 1;
 
-    [Header("Automation (Optional)")]
+    [Header("Automation")]
     public bool autoGenerate = false;
     public float generateInterval = 2.0f;
 

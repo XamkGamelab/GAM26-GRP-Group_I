@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-// --- Event Data Shapes (JsonUtility turns these straight into flat JSON lines) ---
+// --- Common Envelope ---
 
 [Serializable]
 public class AnalyticsEvent
@@ -15,6 +15,8 @@ public class AnalyticsEvent
     public string experiment_id;
     public string experiment_group;
 }
+
+// --- Mandatory Events ---
 
 [Serializable]
 public class ExperimentStartedEvent : AnalyticsEvent
@@ -47,28 +49,30 @@ public class MilestoneCompletedEvent : AnalyticsEvent
     public string reward;
 }
 
-// --- 3 Custom Factory Events (rename to match your GAM 3.2 doc if needed) ---
+// --- 3 Custom Factory Events ---
 
 [Serializable]
-public class MachinePlacedEvent : AnalyticsEvent
-{
-    public string item_id;
-    public float money_cost;
-    public float power_cost;
-}
-
-[Serializable]
-public class PaletteStampedEvent : AnalyticsEvent
-{
-    public string stamp_color;
-    public string result_color;
-}
-
-[Serializable]
-public class PaletteSoldEvent : AnalyticsEvent
+public class ColorMixedEvent : AnalyticsEvent
 {
     public string result_color;
+    public int slot_count;
     public float payout;
+}
+
+[Serializable]
+public class EnergyLimitReachedEvent : AnalyticsEvent
+{
+    public string power_mode;
+    public string reason;
+    public float consumption_or_load;
+    public float production_or_capacity;
+}
+
+[Serializable]
+public class GridLimitReachedEvent : AnalyticsEvent
+{
+    public int placed_nodes;
+    public int usable_cells;
 }
 
 // --- Manager ---
@@ -80,12 +84,17 @@ public class AnalyticsManager : MonoBehaviour
     [Header("Experiment Info")]
     public string experimentId = "power_system_ab_v1";
 
-    [Header("Currency Aggregation")]
+    [Header("Aggregation & Throttling")]
     [Tooltip("How often (in seconds) to bundle and log currency_earned events.")]
     public float flushIntervalSeconds = 5f;
 
+    [Tooltip("Minimum seconds between energy_limit_reached or grid_limit_reached logs.")]
+    public float limitEventCooldown = 3f;
+
     private string _sessionId;
     private float _flushTimer;
+    private float _lastEnergyLimitTime = -999f;
+    private float _lastGridLimitTime = -999f;
 
     // Stores pending earnings by "currency_type|source" until the interval timer fires
     private readonly Dictionary<string, float> _pendingEarnings = new Dictionary<string, float>();
@@ -106,7 +115,7 @@ public class AnalyticsManager : MonoBehaviour
 
     private void Start()
     {
-        // Runs after GameSessionManager.Awake() so PlayerId and AssignedGroup are ready
+        // Runs after GameSessionManager.Awake() so PlayerID and AssignedGroup are ready
         var session = GameSessionManager.Instance;
 
         if (session != null && session.IsNewAssignment)
@@ -190,34 +199,46 @@ public class AnalyticsManager : MonoBehaviour
 
     // --- 3 Custom Gameplay Event Helpers ---
 
-    public void TrackMachinePlaced(string itemId, float moneyCost, float powerCost)
+    public void TrackColorMixed(string resultColor, int slotCount, float payout)
     {
-        RecordEvent(new MachinePlacedEvent
+        RecordEvent(new ColorMixedEvent
         {
-            event_name = "machine_placed",
-            item_id = itemId,
-            money_cost = moneyCost,
-            power_cost = powerCost
-        });
-    }
-
-    public void TrackPaletteStamped(string stampColor, string resultColor)
-    {
-        RecordEvent(new PaletteStampedEvent
-        {
-            event_name = "palette_stamped",
-            stamp_color = stampColor,
-            result_color = resultColor
-        });
-    }
-
-    public void TrackPaletteSold(string resultColor, float payout)
-    {
-        RecordEvent(new PaletteSoldEvent
-        {
-            event_name = "palette_sold",
+            event_name = "color_mixed",
             result_color = resultColor,
+            slot_count = slotCount,
             payout = payout
+        });
+    }
+
+    public void TrackEnergyLimitReached(string reason, float consumptionOrLoad, float productionOrCapacity)
+    {
+        if (Time.time - _lastEnergyLimitTime < limitEventCooldown) return;
+        _lastEnergyLimitTime = Time.time;
+
+        string modeName = ResourceManager.Instance != null
+            ? ResourceManager.Instance.Mode.ToString()
+            : "Unknown";
+
+        RecordEvent(new EnergyLimitReachedEvent
+        {
+            event_name = "energy_limit_reached",
+            power_mode = modeName,
+            reason = reason,
+            consumption_or_load = consumptionOrLoad,
+            production_or_capacity = productionOrCapacity
+        });
+    }
+
+    public void TrackGridLimitReached(int placedNodes, int usableCells)
+    {
+        if (Time.time - _lastGridLimitTime < limitEventCooldown) return;
+        _lastGridLimitTime = Time.time;
+
+        RecordEvent(new GridLimitReachedEvent
+        {
+            event_name = "grid_limit_reached",
+            placed_nodes = placedNodes,
+            usable_cells = usableCells
         });
     }
 

@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using static UnityEditor.Progress;
 
 public class GridPlacementController : MonoBehaviour
 {
@@ -99,6 +98,11 @@ public void ClearInspectedMachine()
         // 1. Build Mode: place selected prefab
         if (selectedPrefab != null)
         {
+            if (gridManager.IsGridFull)
+            {
+                AnalyticsManager.Instance?.TrackGridLimitReached(gridManager.PlacedNodeCount, gridManager.UsableCellCount);
+                return;
+            }
             bool overSellArea = sellArea != null && sellArea.ContainsWorldPoint(_pointerWorldPos);
 
             if (!overSellArea && gridManager.CanPlaceAt(_hoveredCell) &&
@@ -107,7 +111,8 @@ public void ClearInspectedMachine()
             {
                 if (gridManager.TrySpawnAndPlace(selectedPrefab, _hoveredCell, _currentDirection, out _))
                     {
-                        AnalyticsManager.Instance?.TrackMachinePlaced(selectedPrefab.itemId, selectedPrefab.moneyCost, selectedPrefab.powerCost);
+                      if (gridManager.IsGridFull)
+                        AnalyticsManager.Instance?.TrackGridLimitReached(gridManager.PlacedNodeCount, gridManager.UsableCellCount);
                     }
             }
             return;
@@ -281,8 +286,11 @@ public void ClearInspectedMachine()
         }
        
         if (_draggedRenderer != null)
-            _draggedRenderer.color = canDrop ? validColor : invalidColor;
+        {
+                _draggedRenderer.color = canDrop ? validColor : invalidColor;
         if(overSellArea) _draggedRenderer.color = sellColor;
+        }
+        
     }
 
     private void RestoreDraggedVisual()
